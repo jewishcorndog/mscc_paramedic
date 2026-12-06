@@ -254,7 +254,7 @@ window.FINAL_TOPICS = [
       { q: 'Which cells does each islet contain (Ch. 25 slide 11)?', a: 'Alpha, beta, delta, gamma and epsilon cells', wrong: ['Alpha and beta cells only', 'Acinar and ductal cells only', 'Chief and parietal cells'] },
       { q: 'Glucagon is released when blood glucose…', a: 'Falls', wrong: ['Rises', 'Is normal after a meal', 'Is above 400'] },
       { q: 'Breaking down glycogen into glucose is called…', a: 'Glycogenolysis', wrong: ['Gluconeogenesis', 'Glycolysis only', 'Lipogenesis'] },
-      { q: 'Soon after a meal, the pancreas…', a: 'Secretes more insulin and less glucagon', wrong: ['Secretes more glucagon and less insulin', 'Stops secreting both', 'Secretes only somatostatin'] }
+      { q: 'Soon after a meal, the pancreas…', a: 'Secretes more insulin and less glucagon', wrong: ['Secretes more glucagon and less insulin', 'Stops secreting both', 'Releases its stored glucose'] }
     ]
   },
   {
