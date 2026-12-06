@@ -1158,3 +1158,25 @@ button.tl-row:hover { background: var(--surface-2); }
 .gcs-total .score-big { margin: 0; }
 .hem-table td { white-space: normal; vertical-align: top; }
 @media (max-width: 760px) { .survey-chain { grid-template-columns: repeat(3, minmax(0, 1fr)); } .triage-grid, .gcs-grid { grid-template-columns: 1fr; } }
+
+/* Final review */
+.fn-note { margin: 8px 0 0; padding: 8px 12px; border-left: 4px solid var(--focus); background: var(--surface-2); border-radius: 6px; font-size: 0.95rem; }
+.fn-ask { margin: 0 0 8px; }
+.fn-ask .eyebrow { display: block; margin-bottom: 2px; }
+.fn-needed { border: 2px dashed var(--focus); border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: color-mix(in srgb, var(--focus) 8%, var(--surface)); }
+.fn-needed-title { margin: 0 0 4px; font: 700 0.8rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--focus) 60%, var(--ink)); }
+.fn-needed .items { margin: 0; }
+.fn-tag { font: 600 0.68rem var(--font-mono); letter-spacing: 0.04em; color: color-mix(in srgb, var(--focus) 60%, var(--ink)); border: 1px dashed currentColor; border-radius: 4px; padding: 0 4px; vertical-align: 2px; text-transform: uppercase; }
+.fn-extra { margin: 8px 0 0; padding-left: 1.4em; display: grid; gap: 6px; }
+.fn-box input { width: 100%; }
+.fn-box.fn-decide { max-width: 30rem; margin: 0 auto; width: 100%; border-left-color: var(--focus); }
+.fn-box.fn-ok { border-color: var(--ok); background: var(--ok-soft); }
+.fn-box.fn-no { border-color: var(--bad); background: var(--bad-soft); }
+.fn-box p { margin: 0; }
+.fn-mark { font-weight: 700; }
+.fn-ans { color: var(--ink); }
+.fn-web { border: 2px dashed var(--accent); border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: var(--accent-soft); }
+.fn-web .fn-needed-title { color: var(--accent); }
+.fn-web .items { margin: 0; }
+.fn-reveal summary { cursor: pointer; color: var(--accent); font-weight: 600; margin-top: 4px; }
+.fn-reveal p { margin: 4px 0 0; }

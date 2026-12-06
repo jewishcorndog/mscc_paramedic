@@ -1,6 +1,6 @@
 # Drug Box: paramedic study app
 
-Study app for the Motlow State Community College paramedic program. It has eight
+Study app for the Motlow State Community College paramedic program. It has ten
 subjects, switched at the top of the page:
 
 - **Pharmacology** (Drug Box), built from the class deck *Paramedic Pharmacology – TN
@@ -207,6 +207,19 @@ noted rather than copied: epidural bleeds come from the middle meningeal artery 
 middle cerebral), and Kehr's sign is classically left shoulder pain from the spleen. The trauma
 slides have no Tennessee content; TN notes come from the class pharmacology deck.
 
+## Final review modes
+
+| Tab | What it does |
+| --- | --- |
+| **Review** | A sheet for each of the 20 topics (14 remembered from the final, plus Apgar, previa and abruption, ACLS drugs, the Cincinnati stroke scale, anaphylaxis, and infectious disease periods with antigens and antibodies from the later review notes): what the exam asked, the points the app already has (with sources), a dashed **Needs your textbook** box where the app has no source (CPAP and a falling BP, "right lateral" vs "left lateral" leads, the page-13 box numbers, the mag drip run time, anything beyond the slides on high sodium or calcium and on CHF). Stroke, PE and asthma come from the Ch. 23 Respiratory and Ch. 24 Neurology slides; S1Q3T3, the modified MEND and the delta, gamma and epsilon cell hormones were looked up on request and sit in a blue "Looked up" box with their source. Each sheet has a drill button and a link to the deeper section. The extra-credit questions are listed as prompts; only the clinical one (S1Q3T3) has a looked-up answer. |
+| **Exam** | Mixed multiple choice over the topics you pick, with fresh mag drip problems and 12-lead and H's and T's questions drawn from the Cardiology and ACLS data; DOPE, asthma and electrolytes also pull the Midterm questions. |
+| **Mag drip** | 2 g magnesium in 100 mL on a 10 or 15 gtt/mL set: whole-bag and part-of-the-bag problems, typed answers, every step shown, and a rate table. |
+| **Arrest algorithm** | The cardiac arrest algorithm with all 14 boxes blank. Fill them in and check; the checker looks for key words. Box numbers follow the app's 2025 AHA chart. |
+| **Label NSR** | One normal beat with each part highlighted in turn: type its name, then see what it represents and its normal duration. |
+| **Stats** | Accuracy per topic and per algorithm box. |
+
+Final review content lives in `js/final-data.js`.
+
 ## Running it
 
 It's a static site with no build step:
@@ -227,7 +240,7 @@ It's a static site with no build step:
 
 Run the tests with `node tests/grading.test.js`, `node tests/cardio.test.js`,
 `node tests/ap.test.js`, `node tests/patho.test.js`, `node tests/legal.test.js`,
-`node tests/ob.test.js`, `node tests/midterm.test.js`, `node tests/acls.test.js` and `node tests/trauma.test.js`.
+`node tests/ob.test.js`, `node tests/midterm.test.js`, `node tests/acls.test.js`, `node tests/trauma.test.js` and `node tests/final.test.js`.
 
 ## Updating the drug list
 

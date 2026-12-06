@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paramedic Drug Box</title>
-<meta name="description" content="Flashcards, quizzes, write-out drills, med math and ECG rhythm strips for the Motlow State paramedic program: pharmacology (TN protocols), cardiology, anatomy &amp; physiology, pathophysiology, medical-legal issues, obstetrics, midterm review, ACLS megacodes and trauma.">
+<meta name="description" content="Flashcards, quizzes, write-out drills, med math and ECG rhythm strips for the Motlow State paramedic program: pharmacology (TN protocols), cardiology, anatomy &amp; physiology, pathophysiology, medical-legal issues, obstetrics, midterm review, ACLS megacodes, trauma and final exam review.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -24,6 +24,7 @@
     <button data-subject="midterm" aria-pressed="false">Midterm</button>
     <button data-subject="acls" aria-pressed="false">ACLS</button>
     <button data-subject="trauma" aria-pressed="false">Trauma</button>
+    <button data-subject="final" aria-pressed="false">Final</button>
   </div>
 </header>
 
@@ -199,6 +200,28 @@
 </main>
 </div>
 
+<div id="subj-final" hidden>
+<nav class="tabs" aria-label="Final review study modes">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" id="ftab-review" data-ftab="review" aria-selected="true">Review</button>
+    <button class="tab" role="tab" id="ftab-exam" data-ftab="exam" aria-selected="false">Exam</button>
+    <button class="tab" role="tab" id="ftab-mag" data-ftab="mag" aria-selected="false">Mag drip</button>
+    <button class="tab" role="tab" id="ftab-arrest" data-ftab="arrest" aria-selected="false">Arrest algorithm</button>
+    <button class="tab" role="tab" id="ftab-label" data-ftab="label" aria-selected="false">Label NSR</button>
+    <button class="tab" role="tab" id="ftab-stats" data-ftab="stats" aria-selected="false">Stats</button>
+  </div>
+</nav>
+
+<main>
+  <section class="view" id="fview-review" role="tabpanel" aria-labelledby="ftab-review"></section>
+  <section class="view" id="fview-exam" role="tabpanel" aria-labelledby="ftab-exam" hidden></section>
+  <section class="view" id="fview-mag" role="tabpanel" aria-labelledby="ftab-mag" hidden></section>
+  <section class="view" id="fview-arrest" role="tabpanel" aria-labelledby="ftab-arrest" hidden></section>
+  <section class="view" id="fview-label" role="tabpanel" aria-labelledby="ftab-label" hidden></section>
+  <section class="view" id="fview-stats" role="tabpanel" aria-labelledby="ftab-stats" hidden></section>
+</main>
+</div>
+
 <div class="overlay" id="setup" hidden></div>
 
 <script src="js/drugs.js"></script>
@@ -227,6 +250,8 @@
 <script src="js/acls.js"></script>
 <script src="js/trauma-data.js"></script>
 <script src="js/trauma.js"></script>
+<script src="js/final-data.js"></script>
+<script src="js/final.js"></script>
 <script src="js/cardio.js"></script>
 </body>
 </html>
