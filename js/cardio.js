@@ -247,7 +247,8 @@
     ob: ['OB Box', 'Motlow State Paramedic · Ch. 45 Obstetrics', 'Paramedic OB Box'],
     midterm: ['Midterm Box', 'Motlow State Paramedic · Midterm review', 'Paramedic Midterm Review'],
     acls: ['Code Box', 'Motlow State Paramedic · ACLS (AHA 2025, TN notes)', 'Paramedic Code Box'],
-    trauma: ['Trauma Box', 'Motlow State Paramedic · Ch. 35–42 Trauma', 'Paramedic Trauma Box']
+    trauma: ['Trauma Box', 'Motlow State Paramedic · Ch. 35–42 Trauma', 'Paramedic Trauma Box'],
+    final: ['Final Box', 'Motlow State Paramedic · Final review', 'Paramedic Final Review']
   };
   var subject = 'pharm';
   try { subject = localStorage.getItem(SUBJ_KEY) || 'pharm'; } catch (e) { /* storage blocked */ }
@@ -269,6 +270,7 @@
     if (subject === 'midterm') window.MidtermBox.show();
     if (subject === 'acls') window.AclsBox.show();
     if (subject === 'trauma') window.TraumaBox.show();
+    if (subject === 'final') window.FinalBox.show();
   }
   $all('[data-subject]').forEach(function (b) {
     b.addEventListener('click', function () { setSubject(b.dataset.subject); window.scrollTo(0, 0); });
