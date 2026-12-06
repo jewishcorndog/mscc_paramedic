@@ -14,9 +14,12 @@
  *   src     where this sheet's content comes from
  *   points  review sheet, one fact per line
  *   needed  placeholders: what still has to come from the textbook
+ *   web     looked up on the web at the student's request (shown in its own box,
+ *           with the source)
  *   facts   { q, a, wrong[3], why? } multiple-choice questions
- *   reuse   [subjectData, topicId]: also pull facts from another section
- *           ('midterm' = MIDTERM_TOPICS)
+ *   reuse   ['midterm', topicId] or ['ob', regex on the question]: also pull
+ *           facts from another section
+ *   notes   true for topics added from the later review notes
  *   gen     question generator in final.js ('mag', 'twelve', 'hts')
  *   drill   practice tab in this section ('mag', 'arrest', 'label')
  *   link    where the app covers it in more depth:
@@ -128,6 +131,9 @@ window.FINAL_TOPICS = [
       'Where it comes from: a DVT. DVT signs: pain, edema, warmth, redness or blue color, tenderness. Risk factors (Ch. 21): immobility, fractures, trauma, cancer, major surgery, pregnancy, birth control or estrogen, age over 50, obesity.',
       'Early PE: fast breathing blows off CO2, so respiratory alkalosis (Patho). PE is an obstructive shock, and "thrombosis, pulmonary" in the ACLS T\'s.'
     ],
+    web: [
+      'S1Q3T3 (McGinn-White pattern): large S in lead I, Q wave and inverted T in lead III. A sign of acute right heart strain from a big PE. Specific but rarely present, so its absence does not rule out a PE. Source: LITFL, McGinn-White pattern. Not in the class slides.'
+    ],
     facts: [
       { q: 'Classic presenting complaint of a PE?', a: 'Sudden dyspnea', wrong: ['Slow-onset productive cough over weeks', 'Painless vaginal bleeding', 'Bradycardia'] },
       { q: 'Which is NOT on the class slide list of PE signs?', a: 'Bradycardia', wrong: ['Sinus tachycardia', 'Hemoptysis', 'Tachypnea'] },
@@ -231,7 +237,7 @@ window.FINAL_TOPICS = [
   {
     id: 'islets', name: 'Alpha, beta and delta cells', short: 'Islet cells',
     ask: 'Alpha cells, beta cells, delta cells.',
-    src: 'Ch. 25 Endocrinology slides 10–14 (pancreas), plus A&P (pancreas and blood glucose).',
+    src: 'Ch. 25 Endocrinology slides 10–14 (pancreas), plus A&P (pancreas and blood glucose). Delta, gamma and epsilon cell hormones were looked up (see the "Looked up" box).',
     link: ['ap', 'learn', 'A&P'],
     points: [
       'The pancreas is the chief regulator of blood glucose (slide 10).',
@@ -240,10 +246,13 @@ window.FINAL_TOPICS = [
       'Alpha cells → glucagon, released when blood glucose falls (slide 13). Glucagon raises blood glucose: the liver releases its glycogen stores (glycogenolysis), and it stimulates gluconeogenesis (making glucose from fats and fatty acids).',
       'Slide 14: soon after a meal, parasympathetic stimulation → more insulin, less glucagon. Several hours after a meal, sympathetic stimulation → less insulin, more glucagon.',
       'Type 2 diabetes (slide 21): insulin resistance first, then many patients make less insulin from their beta cells. Some oral agents work only if beta cells still make insulin (slide 31).',
-      'Memory aid: Alpha = glucAgon (raises sugar); Beta = insulin (brings it down).'
+      'Memory aid: Alpha = glucAgon (raises sugar); Beta = insulin (brings it down); Delta = somatostatin, which turns both Down.'
     ],
-    needed: [
-      'Delta cells: what they secrete and what it does. Ch. 25 slide 11 names delta cells as part of each islet, but none of the slides (or their notes) say what they make. Look it up in the textbook\'s endocrine chapter.'
+    web: [
+      'Delta cells → somatostatin. Released when glucose is high; acts locally in the islet to inhibit (turn down) both alpha cells (glucagon) and beta cells (insulin).',
+      'Gamma (PP) cells → pancreatic polypeptide, released after meals; reduces appetite and food intake.',
+      'Epsilon cells → ghrelin, the "hunger hormone"; in the islet it suppresses insulin release (by way of the delta cells\' somatostatin).',
+      'Source: Hædersdal et al., "Pancreatic islet cell types and their secretions" (review, PMC7378277). Not from the class slides; the slides only name delta, gamma and epsilon cells.'
     ],
     facts: [
       { q: 'Which islet cells make insulin?', a: 'Beta cells', wrong: ['Alpha cells', 'Delta cells', 'Acinar cells'] },
@@ -254,6 +263,7 @@ window.FINAL_TOPICS = [
       { q: 'Which cells does each islet contain (Ch. 25 slide 11)?', a: 'Alpha, beta, delta, gamma and epsilon cells', wrong: ['Alpha and beta cells only', 'Acinar and ductal cells only', 'Chief and parietal cells'] },
       { q: 'Glucagon is released when blood glucose…', a: 'Falls', wrong: ['Rises', 'Is normal after a meal', 'Is above 400'] },
       { q: 'Breaking down glycogen into glucose is called…', a: 'Glycogenolysis', wrong: ['Gluconeogenesis', 'Glycolysis only', 'Lipogenesis'] },
+      { q: 'Delta cells secrete… (looked up, not on the slides)', a: 'Somatostatin, which inhibits insulin and glucagon release', wrong: ['Glucagon, which raises blood glucose', 'Insulin, which lowers blood glucose', 'Ghrelin, which increases hunger'] },
       { q: 'Soon after a meal, the pancreas…', a: 'Secretes more insulin and less glucagon', wrong: ['Secretes more glucagon and less insulin', 'Stops secreting both', 'Releases its stored glucose'] }
     ]
   },
@@ -388,9 +398,160 @@ window.FINAL_TOPICS = [
       { q: 'Normal serum sodium?', a: '135–145 mEq/L', wrong: ['3.5–5.0 mEq/L', '95–105 mEq/L', '8.5–10.5 mg/dL'] },
       { q: 'Field treatment for hyperkalemia in the app?', a: 'Calcium and sodium bicarbonate', wrong: ['Potassium chloride', 'Furosemide only', 'Normal saline wide open only'] }
     ]
+  },
+  // ---- Added from the second set of review notes ----
+  {
+    id: 'apgar', name: 'Apgar score', short: 'Apgar', notes: true,
+    ask: 'APGAR (from the review notes).',
+    src: 'OB (Ch. 45 slides: Apgar box; items marked * are standard teaching in the app).',
+    reuse: ['ob', 'apgar'],
+    link: ['ob', 'learn', 'OB › Newborn', 'learn', 'newborn'],
+    points: [
+      'Five signs, each scored 0, 1 or 2, for a total of 0 to 10.',
+      'Appearance (color): blue or pale 0; pink body, blue extremities 1; completely pink 2.',
+      'Pulse: absent 0; under 100 is 1; over 100 is 2.',
+      'Grimace (reflex irritability): no response 0; grimace 1; cough, sneeze or cry 2.',
+      'Activity (muscle tone): limp 0; some flexion 1; active motion 2.',
+      'Respirations: absent 0; slow or irregular 1; good, crying 2.',
+      'Score at 1 and 5 minutes*. 7 to 10 normal, 4 to 6 moderate distress, 0 to 3 severe distress*.',
+      'Do not wait for the 1-minute Apgar to start resuscitation*. The OB section has an Apgar calculator and "score this newborn" practice.'
+    ],
+    facts: [
+      { q: 'What does APGAR stand for?', a: 'Appearance, Pulse, Grimace, Activity, Respirations', wrong: ['Airway, Pulse, Glucose, Alertness, Respirations', 'Appearance, Pressure, Gestation, Age, Reflexes', 'Activity, Perfusion, Grimace, Airway, Rate'] },
+      { q: 'Newborn: pink body, blue hands and feet, HR 110, cries, active, good cry. Apgar?', a: '9', wrong: ['10', '8', '7'] },
+      { q: 'Newborn: blue all over, HR 80, grimaces, some flexion, slow irregular breathing. Apgar?', a: '4', wrong: ['3', '5', '6'] },
+      { q: 'Apgar 0 to 3 means…', a: 'Severe distress', wrong: ['Normal', 'Moderate distress', 'Mild distress only'] },
+      { q: 'Apgar: no response to stimulation scores…', a: '0 for grimace', wrong: ['1 for grimace', '2 for grimace', '0 for activity'] }
+    ]
+  },
+  {
+    id: 'placenta', name: 'Placenta previa and abruptio placentae', short: 'Previa & abruption', notes: true,
+    ask: 'Placenta disorders: previa and abruptio (from the review notes).',
+    src: 'OB (Ch. 45 slides: bleeding in pregnancy).',
+    reuse: ['ob', 'previa|abruptio|third-trimester bleeding'],
+    link: ['ob', 'learn', 'OB › Complications', 'learn', 'timeline'],
+    points: [
+      'Placenta previa: the placenta implants low and covers the cervical opening. Painless, bright red bleeding in the third trimester.',
+      'Previa risk factors: prior cesarean (strongest), older age, multiples, cocaine, prior previa.',
+      'Previa care: never put anything in the vagina*; prevent shock; transport immediately.',
+      'Abruptio placentae: a normally implanted placenta separates partly or fully after 20 weeks. Sudden, painful third-trimester bleeding; the uterus may be rigid and tender*; the blood may be dark or hidden behind the placenta*.',
+      'Abruption risk factors: hypertension, preeclampsia, multiples, smoking, trauma, prior abruption, cocaine or meth.',
+      'Abruption care: prevent shock, left lateral, begin transport immediately.',
+      'The one-line difference: previa = painless bright red; abruption = painful, maybe concealed.'
+    ],
+    facts: [
+      { q: 'Painless bright red bleeding in the third trimester suggests…', a: 'Placenta previa', wrong: ['Abruptio placentae', 'Ectopic pregnancy', 'Uterine rupture'] },
+      { q: 'Sudden painful third-trimester bleeding with a tender, rigid uterus suggests…', a: 'Abruptio placentae', wrong: ['Placenta previa', 'Bloody show', 'Spontaneous abortion'] },
+      { q: 'In which can the bleeding be hidden behind the placenta?', a: 'Abruptio placentae', wrong: ['Placenta previa', 'Both equally, always', 'Neither'] },
+      { q: 'Which of these do you never do with suspected placenta previa?', a: 'A vaginal exam', wrong: ['Give oxygen', 'Start an IV', 'Transport'] },
+      { q: 'A big risk factor for abruption?', a: 'Hypertension or preeclampsia', wrong: ['A first pregnancy', 'Low blood pressure', 'Being under 20'] }
+    ]
+  },
+  {
+    id: 'acls', name: 'ACLS algorithms with drugs', short: 'ACLS drugs', notes: true,
+    ask: 'ACLS algorithms with their drugs (from the review notes).',
+    src: 'ACLS (AHA 2025 algorithm cards, TN notes).',
+    gen: 'aclsdrugs',
+    link: ['acls', 'algos', 'ACLS › Drugs & energies', 'algo', 'drugs'],
+    points: [
+      'Cardiac arrest: epinephrine 1 mg IV/IO every 3–5 min (TN 0.5 mg in VF/pVT and asystole); amiodarone 300 mg then 150 mg, or lidocaine 1–1.5 mg/kg then 0.5–0.75 mg/kg. Biphasic shocks per the device (120–200 J), monophasic 360 J. See the Arrest algorithm drill.',
+      'Post-arrest (ROSC): SpO2 90–98%, PaCO2 35–45, MAP 65 or more; fluids 1–2 L; norepinephrine or epinephrine infusion 0.1–0.5 mcg/kg/min (TN: epinephrine drip 2–20 mcg/min or push-dose 5–10 mcg).',
+      'Bradycardia with poor perfusion: atropine 1 mg every 3–5 min, max 3 mg (TN 0.5 mg); if it fails, pace, or dopamine 5–20 mcg/kg/min, or epinephrine 2–10 mcg/min.',
+      'Tachycardia, unstable: synchronized cardioversion (TN 50, 100, 200 J). Stable narrow regular: vagal maneuvers, adenosine 6 mg then 12 mg (TN 12 mg, 12 mg). Stable wide: amiodarone 150 mg over 10 min (or procainamide).',
+      'Torsades: magnesium 1–2 g.',
+      'ACS: aspirin 162–325 mg chewed (TN 324 mg), nitroglycerin 0.4 mg SL every 5 min up to 3 (TN only if systolic above 100), oxygen only if SpO2 below 90%.',
+      'Stroke: glucose, time last known normal, stroke scale, stroke center with pre-notification; do not treat the BP unless medical control orders it.'
+    ],
+    facts: []
+  },
+  {
+    id: 'cpss', name: 'Cincinnati stroke scale and modified MEND', short: 'Stroke scales', notes: true,
+    ask: 'Cincinnati stroke assessment and the modified MEND (from the review notes; MEND is not in the book).',
+    src: 'Ch. 24 Neurology slides 48–49 (Table 24-3 Cincinnati Prehospital Stroke Scale, Table 24-4 Los Angeles Motor Scale).',
+    link: ['acls', 'algos', 'ACLS › Stroke algorithm', 'algo', 'stroke'],
+    points: [
+      'Stroke severity scales (slide 48) give a quick assessment, help identify a large vessel occlusion (LVO), and give useful information for definitive care. Well-known ones: Cincinnati (CPSS), Los Angeles Motor Scale (LAMS), RACE.',
+      'CPSS facial droop: have the patient show their teeth or smile. Normal: both sides move equally. Abnormal: one side does not move as well as the other.',
+      'CPSS arm drift: eyes closed, both arms held out palms up. Normal: both arms move the same, or both do not move at all. Abnormal: one arm does not move, or drifts down and may pronate.',
+      'CPSS speech: have the patient say "You can\'t teach an old dog new tricks." Normal: correct words, no slurring. Abnormal: slurred or wrong words, or unable to speak.',
+      'LAMS (Table 24-4): facial droop absent 0 / present 1; arm drift absent 0 / drifts down 1 / falls rapidly 2; grip normal 0 / weak 1 / none 2.',
+      'TN uses C-STAT (ACLS section): a score above 2 means a stroke center that can do thrombectomy.'
+    ],
+    needed: [
+      'The modified MEND exam: its parts and how it is scored. It is not in the book or the slides, so it comes from your class notes or handout.'
+    ],
+    facts: [
+      { q: 'The three parts of the Cincinnati Prehospital Stroke Scale?', a: 'Facial droop, arm drift, speech', wrong: ['Grip strength, gait, pupils', 'Facial droop, grip strength, gaze', 'Level of consciousness, pupils, pulse'] },
+      { q: 'CPSS facial droop: what do you ask the patient to do?', a: 'Show their teeth or smile', wrong: ['Puff out their cheeks', 'Close their eyes tightly', 'Stick out their tongue'] },
+      { q: 'CPSS arm drift: how does the patient hold their arms?', a: 'Eyes closed, both arms out, palms up', wrong: ['Eyes open, arms at their sides', 'Palms down, one arm at a time', 'Arms crossed over the chest'] },
+      { q: 'CPSS speech: the phrase on Table 24-3?', a: '"You can\'t teach an old dog new tricks."', wrong: ['"The sky is blue in Cincinnati."', '"No ifs, ands or buts."', '"Today is a sunny day."'] },
+      { q: 'CPSS arm drift: both arms do not move at all. Normal or abnormal?', a: 'Normal (they move the same)', wrong: ['Abnormal', 'Abnormal only on the right', 'Cannot be scored'] },
+      { q: 'Which scale scores grip strength?', a: 'Los Angeles Motor Scale (LAMS)', wrong: ['Cincinnati Prehospital Stroke Scale', 'Glasgow Coma Scale', 'Apgar'] }
+    ]
+  },
+  {
+    id: 'anaph', name: 'Allergic reaction, anaphylaxis and anaphylactic shock', short: 'Anaphylaxis', notes: true,
+    ask: 'Anaphylaxis vs allergic reaction; anaphylaxis vs anaphylactic shock; meds for anaphylaxis (from the review notes).',
+    src: 'Ch. 26 Immune System Disorders slides 13–32, the Drug Box deck and TN protocols, and Patho (shock types).',
+    link: ['pharm', 'drugs', 'Pharmacology › Drugs'],
+    points: [
+      'Allergic (hypersensitivity) reaction (slide 14): an exaggerated response to an antigen (allergen) in a sensitized person. Mast cells and basophils play a big role. Common allergens: drugs, insect bites or stings, foods, latex, animals, pollens, mold.',
+      'Allergic reaction WITHOUT anaphylaxis (slide 32): usually one organ system, typically the skin; not life-threatening. Pruritus, urticaria or angioedema without airway involvement; no respiratory, circulatory or GI problems. Localized signs (slide 18): conjunctivitis, rhinitis, angioedema, urticaria, pruritus.',
+      'Anaphylaxis (slide 19): an immediate, SYSTEMIC, life-threatening allergic reaction with major changes in the cardiovascular, respiratory, GI and/or skin systems. Most common causes: foods (especially nuts and shellfish) and drugs such as penicillin.',
+      'How it happens (slide 20): sensitized person makes IgE; on re-exposure the allergen cross-links IgE on mast cells, which degranulate. Histamine; leukotrienes (the most potent bronchoconstrictors: wheezing, coronary vasoconstriction, leaky vessels) (slide 22). An anaphylactoid reaction is not antigen-antibody mediated.',
+      'Findings (slides 25–26, 29): respiratory signs; cardiovascular from mild hypotension to vascular collapse and profound shock; nausea, vomiting, diarrhea, cramping; skin is the giveaway: diffuse erythema, urticaria (hives), significant swelling. Severe: tachycardic, tachypneic, hypotensive.',
+      'Anaphylaxis → anaphylactic shock (slide 23): histamine causes bronchospasm → hypoxemia, and vasodilation → hypovolemia → reduced cardiac output; together they end in circulatory collapse and shock. Anaphylactic shock is a distributive shock (Patho): dilated, leaky vessels; fast HR; flushed skin, hives, swelling; flat neck veins; wheezes or stridor.',
+      'Mimics (slide 24): severe asthma, upper airway obstruction, toxic or septic shock, pulmonary edema, overdose, dystonic reaction, scombroid poisoning, ACE inhibitor angioedema, hypovolemic shock.',
+      'Meds (Drug Box deck / TN): epinephrine 1:1,000, 0.3–0.5 mg for anaphylaxis (first drug); diphenhydramine 25–50 mg IM or slow IV; albuterol 2.5 mg nebulized for wheezing (TN anaphylactic shock protocol).',
+      'Slide 30: repeating epinephrine is better than adding other drugs; other drugs come after epinephrine. IV epinephrine complications: uncontrolled hypertension, vomiting, seizures, dysrhythmias, myocardial ischemia.',
+      'Arrest from anaphylaxis (slide 31): airway swelling can make BVM and intubation hard or impossible; rapid aggressive fluids (2 to 4 L); vasopressors; epinephrine is the drug of choice.'
+    ],
+    facts: [
+      { q: 'Hives and itching only, normal breathing and BP. This is…', a: 'An allergic reaction without anaphylaxis', wrong: ['Anaphylaxis', 'Anaphylactic shock', 'Septic shock'] },
+      { q: 'What makes it anaphylaxis instead of a simple allergic reaction?', a: 'It is systemic: respiratory, cardiovascular or GI involvement', wrong: ['Hives are present', 'The patient is itchy', 'It started after a bee sting'] },
+      { q: 'Anaphylaxis becomes anaphylactic shock when…', a: 'Vasodilation and bronchospasm lead to circulatory collapse and hypoperfusion', wrong: ['Hives spread to the whole body', 'The patient sneezes', 'The reaction lasts more than 1 hour'] },
+      { q: 'Anaphylactic shock is which type of shock?', a: 'Distributive', wrong: ['Cardiogenic', 'Obstructive', 'Hypovolemic from bleeding'] },
+      { q: 'First drug for anaphylaxis?', a: 'Epinephrine 1:1,000, 0.3–0.5 mg', wrong: ['Diphenhydramine 50 mg IV', 'Methylprednisolone 125 mg IV', 'Albuterol 2.5 mg nebulized'] },
+      { q: 'Diphenhydramine dose (Drug Box deck)?', a: '25–50 mg IM or slow IV push', wrong: ['250–500 mg IV', '1–2 mg IM', '0.3–0.5 mg IM'] },
+      { q: 'Slide 30: if anaphylaxis is not improving, it is better to…', a: 'Repeat the epinephrine than add other drugs', wrong: ['Switch to diphenhydramine only', 'Stop all drugs and wait', 'Give a beta blocker'] },
+      { q: 'The most potent bronchoconstrictors released in anaphylaxis?', a: 'Leukotrienes', wrong: ['Histamine', 'Insulin', 'Bradykinin'] },
+      { q: 'Which antibody drives allergic reactions?', a: 'IgE', wrong: ['IgG', 'IgM', 'IgA'] },
+      { q: 'Fluid volume in an arrest from anaphylaxis (slide 31)?', a: '2 to 4 L, rapidly', wrong: ['250 mL only', 'None: fluids are contraindicated', '10 L over 1 hour'] }
+    ]
+  },
+  {
+    id: 'infect', name: 'Infectious disease periods; antigens and antibodies', short: 'Infection & immunity', notes: true,
+    ask: 'Infectious disease periods and the antigen-antibody relationship (from the review notes).',
+    src: 'Ch. 27 Infectious and Communicable Diseases slides 11–13, 26–27, and Ch. 26 Immune System Disorders slides 3–14, 20.',
+    points: [
+      'Latent period (Ch. 27 slide 26): starts when the pathogen invades. Infection has happened, but the agent cannot be passed ("shed") to someone else or cause clinically significant symptoms.',
+      'Incubation period (slide 26): from exposure to the first symptoms. A few hours to 15 years or longer.',
+      'Communicability period (slide 27): follows the latent period; lasts as long as the agent is present and can spread. Symptoms may show during it; it can overlap the incubation and/or disease periods.',
+      'Disease period (slide 27): follows the incubation period; length depends on the disease; may have no symptoms or overt ones.',
+      'Whether exposure becomes disease (slide 13): virulence, number of agents, host resistance, correct mode of entry. Exposure does not always mean infection.',
+      'Antigen: a marker that identifies something as foreign. Antibody: made by B cells; when it finds its antigen it triggers the process that destroys the invader (Ch. 26 slide 4). Antibodies in blood and lymph = humoral immunity; they coat the pathogen and help phagocytosis (Ch. 27 slide 11).',
+      'T cells (Ch. 26 slide 6) do not make antibodies: cell-mediated immunity. Killer T cells attack, helper T cells push B cells to make antibodies, suppressor T cells regulate.',
+      'Memory cells (slide 7): after an antigen, some B and T cells remember it, so the next exposure gets a faster response (immunologic memory).',
+      'Five antibodies (slide 8): IgA mucous membranes; IgE allergic reactions; IgD basophils and mast cells; IgM largest; IgG most common. IgM and IgG attack many bacteria.',
+      'Allergy (slides 13–14): antigens stimulate antibody production; an allergen is an antigen that causes an allergic response. On re-exposure, the allergen cross-links IgE on mast cells (slide 20).',
+      'Innate immunity (slide 9): present at birth, not antigen-specific (skin, stomach acid, phagocytes). Adaptive (slide 10): develops after exposure, makes memory; active or passive, natural or artificial.'
+    ],
+    facts: [
+      { q: 'Time from exposure to the first symptoms?', a: 'Incubation period', wrong: ['Latent period', 'Communicability period', 'Disease period'] },
+      { q: 'Infected, but cannot shed the agent or show significant symptoms yet?', a: 'Latent period', wrong: ['Incubation period', 'Communicability period', 'Disease period'] },
+      { q: 'The period when the agent can spread to others?', a: 'Communicability period', wrong: ['Latent period', 'Incubation period', 'Recovery period'] },
+      { q: 'The communicability period follows the…', a: 'Latent period', wrong: ['Disease period', 'Recovery period', 'Incubation period only'] },
+      { q: 'The disease period follows the…', a: 'Incubation period', wrong: ['Latent period', 'Communicability period', 'Recovery period'] },
+      { q: 'Which cells produce antibodies?', a: 'B cells', wrong: ['T cells', 'Red blood cells', 'Platelets'] },
+      { q: 'An antigen is…', a: 'A marker that identifies something as foreign', wrong: ['A protein made by B cells to fight infection', 'A type of white blood cell', 'A drug that blocks histamine'] },
+      { q: 'Antibodies in the blood and lymph make up…', a: 'Humoral immunity', wrong: ['Cell-mediated immunity', 'Innate immunity only', 'Passive immunity only'] },
+      { q: 'Most common antibody?', a: 'IgG', wrong: ['IgM', 'IgE', 'IgA'] },
+      { q: 'Largest antibody?', a: 'IgM', wrong: ['IgG', 'IgD', 'IgA'] },
+      { q: 'Why is the second exposure to an antigen met faster?', a: 'Memory B and T cells (immunologic memory)', wrong: ['Histamine is stored up', 'The antigen gets weaker', 'Innate immunity learns'] },
+      { q: 'Helper T cells…', a: 'Encourage B cells to produce antibodies', wrong: ['Produce antibodies themselves', 'Attack the invader with chemicals', 'Stop the immune response'] }
+    ]
   }
 ];
-
 // Cardiac arrest algorithm, one blank per box, in the order the app draws the
 // 2025 AHA chart (js/acls-data.js). keys: every group must match; any word in
 // a group counts.
@@ -442,6 +603,7 @@ window.FINAL_EXTRA = {
     { topic: 'Peveto and the SEC', prompt: 'Which SEC school did Peveto graduate from, and which SEC school does he hate?' },
     { topic: 'Lord of the Rings', prompt: 'A Lord of the Rings question about the beacons being lit.' },
     { topic: 'S1Q3T3', prompt: 'Describe the S1Q3T3 phenomenon. What does it indicate?', clinical: true,
-      note: 'Clinical, but not in the app or the Ch. 21 or Ch. 23 slides (the PE slides do not mention it). Look it up in the textbook.' }
+      answer: 'On the 12-lead: a large S wave in lead I, a Q wave in lead III, and an inverted T wave in lead III (also called the McGinn-White pattern). It indicates acute right heart strain (acute cor pulmonale) from a sudden rise in pulmonary artery pressure, classically a large pulmonary embolism. It is a specific but insensitive sign: most PE patients do not have it, so a normal ECG does not rule PE out.',
+      source: 'Looked up (not in the class slides): LITFL, McGinn-White pattern (litfl.com/mcginn-white-pattern).' }
   ]
 };

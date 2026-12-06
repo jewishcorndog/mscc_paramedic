@@ -4,6 +4,7 @@ globalThis.window = globalThis;
 require('../js/cardio-data.js');
 require('../js/acls-data.js');
 require('../js/midterm-data.js');
+require('../js/ob-data.js');
 require('../js/final-data.js');
 require('../js/final.js');
 const T = globalThis.FINAL_TOPICS;
@@ -21,7 +22,7 @@ function checkQ(q, where) {
 }
 
 t('every remembered exam topic is here, with unique ids and a sheet', () => {
-  assert.strictEqual(T.length, 14);
+  assert.strictEqual(T.length, 20);
   assert.strictEqual(new Set(T.map(x => x.id)).size, T.length);
   T.forEach(x => {
     assert.ok(x.name && x.short && x.ask && x.src, x.id);
@@ -42,11 +43,11 @@ t('topics without a source say what is needed instead of answering', () => {
   assert.ok(cpap.needed.length >= 1);
   assert.ok(!T.find(x => x.id === 'stroke').needed, 'stroke is filled from the Ch. 24 slides');
   assert.ok(!T.find(x => x.id === 'pe').needed, 'PE is filled from the Ch. 23 slides');
-  ['islets', 'twelve', 'arrest', 'mag'].forEach(id => assert.ok(T.find(x => x.id === id).needed.length, id));
+  ['twelve', 'arrest', 'mag', 'cpss'].forEach(id => assert.ok(T.find(x => x.id === id).needed.length, id));
 });
 
-t('reused topics pull facts from the midterm', () => {
-  ['dope', 'asthma', 'lytes'].forEach(id => {
+t('reused topics pull facts from the midterm and OB', () => {
+  ['dope', 'asthma', 'lytes', 'apgar', 'placenta'].forEach(id => {
     const pool = G.pool(T.find(x => x.id === id));
     assert.ok(pool.length >= 8, id + ' pool ' + pool.length);
   });
@@ -76,6 +77,15 @@ t('mag drip: whole bag and partial doses compute the drip rate', () => {
     assert.ok(G.magCheck(r, String(r.answer)) && G.magCheck(r, r.answer + ' gtt/min'));
     checkQ(G.magMC(), 'magMC');
   }
+});
+
+t('ACLS drug questions come from the ACLS drug table', () => {
+  for (let i = 0; i < 200; i++) checkQ(G.aclsDrugQ(), 'acls');
+  assert.ok(G.pool(T.find(x => x.id === 'acls')).length >= 20);
+});
+
+t('looked-up content names its source', () => {
+  T.filter(x => x.web).forEach(x => assert.ok(x.web.some(w => /Source:/.test(w)), x.id));
 });
 
 t('12-lead and H\'s & T\'s questions come from the Cardiology and ACLS data', () => {
@@ -111,7 +121,11 @@ t('label drill: every part exists on the drawn beat and accepts its name', () =>
 
 t('extra credit lists prompts only, with no made-up answers', () => {
   assert.strictEqual(EXTRA.items.length, 7);
-  EXTRA.items.forEach(x => { assert.ok(x.topic && x.prompt); assert.strictEqual(x.answer, undefined); });
+  EXTRA.items.forEach(x => {
+    assert.ok(x.topic && x.prompt);
+    if (x.answer) assert.ok(x.clinical && x.source, x.topic + ': only the looked-up clinical item has an answer, with its source');
+  });
+  assert.strictEqual(EXTRA.items.filter(x => x.answer).length, 1);
 });
 
 console.log('final: ' + n + ' tests passed');

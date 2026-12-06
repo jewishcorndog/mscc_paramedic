@@ -135,10 +135,21 @@
     var m2 = mc(x.fix, shuffle(all.filter(function (y) { return y !== x; }).map(function (y) { return y.fix; })));
     return { topic: 'hts', prompt: 'How do you fix ' + esc(x.name.toLowerCase()) + ' in an arrest?', options: m2.options, answer: m2.answer, why: 'Clues: ' + x.clues + '.' };
   }
-  var GEN = { mag: magMC, twelve: twelveQ, hts: htsQ };
+  function aclsDrugQ() {
+    var D = window.ACLS_DRUGS;
+    if (!D) return null;
+    var d = pick(D), m = mc(d.dose, shuffle(d.wrong));
+    return { topic: 'acls', prompt: esc(d.name) + ' for ' + esc(d.use) + ' (AHA 2025)?', options: m.options, answer: m.answer,
+      why: (d.note ? d.note + ' ' : '') + (d.tn ? 'TN: ' + d.tn : '') };
+  }
+  var GEN = { mag: magMC, twelve: twelveQ, hts: htsQ, aclsdrugs: aclsDrugQ };
 
   function reusedFacts(t) {
     if (!t.reuse) return [];
+    if (t.reuse[0] === 'ob') {
+      var re = new RegExp(t.reuse[1], 'i');
+      return (window.OB_FACTS || []).filter(function (f) { return re.test(f.q) || re.test(f.a); });
+    }
     var src = t.reuse[0] === 'midterm' ? window.MIDTERM_TOPICS : null;
     var other = src && src.filter(function (x) { return x.id === t.reuse[1]; })[0];
     return other ? other.facts : [];
@@ -150,7 +161,7 @@
   // Everything one topic can ask, as factories so generated ones come out fresh.
   function pool(t) {
     var out = t.facts.concat(reusedFacts(t)).map(function (f) { return function () { return factQ(t, f); }; });
-    if (t.gen && GEN[t.gen] && GEN[t.gen]()) for (var i = 0; i < 6; i++) out.push(GEN[t.gen]);
+    if (t.gen && GEN[t.gen] && GEN[t.gen]()) for (var i = 0; i < (t.gen === 'aclsdrugs' ? 20 : 6); i++) out.push(GEN[t.gen]);
     return out;
   }
   function hasQuestions(t) { return pool(t).length > 0; }
@@ -183,7 +194,7 @@
     return !!v && item.accept.some(function (a) { return norm(a) === v; });
   }
 
-  window.FinalGen = { mag: magProblem, magCheck: magCheck, magMC: magMC, twelveQ: twelveQ, htsQ: htsQ, pool: pool, buildExam: buildExam, boxCheck: boxCheck, labelCheck: labelCheck };
+  window.FinalGen = { aclsDrugQ: aclsDrugQ, mag: magProblem, magCheck: magCheck, magMC: magMC, twelveQ: twelveQ, htsQ: htsQ, pool: pool, buildExam: buildExam, boxCheck: boxCheck, labelCheck: labelCheck };
 
   if (typeof document === 'undefined' || !document.getElementById('subj-final')) return;
 
@@ -230,6 +241,11 @@
     return '<span class="pill ' + (p >= 80 ? 'high' : p >= 60 ? 'mid' : 'low') + '">' + p + '%</span>';
   }
   var DRILL_NAMES = { mag: 'Drip calc practice', arrest: 'Fill in the algorithm', label: 'Label the beat' };
+  function webHtml(list) {
+    if (!list || !list.length) return '';
+    return '<div class="fn-web"><p class="fn-needed-title">Looked up (not from the class slides)</p><ul class="items">' +
+      list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  }
   function neededHtml(list) {
     if (!list || !list.length) return '';
     return '<div class="fn-needed"><p class="fn-needed-title">Needs your textbook</p><ul class="items">' +
@@ -241,18 +257,19 @@
   function reviewRender() {
     var gaps = TOPICS.filter(function (t) { return t.needed && t.needed.length; }).length;
     reviewEl.innerHTML =
-      '<div><h2 class="title">Final review</h2><p class="lede">The ' + TOPICS.length + ' topics remembered from the final, with what the app already covers for each. Open one to read it, then drill it.</p>' +
+      '<div><h2 class="title">Final review</h2><p class="lede">The ' + TOPICS.length + ' topics remembered from the final and the later review notes, with what the app already covers for each. Open one to read it, then drill it.</p>' +
       '<p class="fn-note">' + esc(window.FINAL_NOTE) + '</p>' +
-      '<p class="std-note">Sheets use only what is already in the app (class slides, the Drug Box deck, TN protocols, AHA 2025). Where that runs out, a <strong>Needs your textbook</strong> box lists what to look up (' + gaps + ' topics have one).</p></div>' +
+      '<p class="std-note">Sheets use only what is already in the app (class slides, the Drug Box deck, TN protocols, AHA 2025). Where that runs out, a <strong>Needs your textbook</strong> box lists what to look up (' + gaps + ' topics have one). A blue <strong>Looked up</strong> box marks the few things looked up on the web at your request, with the source.</p></div>' +
       '<div class="row"><button class="btn primary big" data-act="exam-all">Practice exam: all topics</button>' +
       '<button class="btn" data-tab="mag">Mag drip calc</button><button class="btn" data-tab="arrest">Arrest algorithm</button><button class="btn" data-tab="label">Label NSR</button></div>' +
       '<div class="ref-list">' + TOPICS.map(function (t, i) {
         var q = hasQuestions(t);
-        return '<details class="ref"><summary><span class="r-name">' + (i + 1) + '. ' + esc(t.name) + '</span> ' +
+        var head = t.notes && !(TOPICS[i - 1] || {}).notes ? '<p class="eyebrow ref-group">From the later review notes</p>' : '';
+        return head + '<details class="ref"><summary><span class="r-name">' + (i + 1) + '. ' + esc(t.name) + '</span> ' +
           (t.needed && t.needed.length ? '<span class="fn-tag">textbook</span> ' : '') + (q ? pill(acc('stats', t.id)) : '') + '</summary>' +
           '<div class="ref-body"><p class="fn-ask"><span class="eyebrow">On the exam</span> ' + esc(t.ask) + '</p>' +
           '<ul class="items mt-points">' + t.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
-          neededHtml(t.needed) +
+          webHtml(t.web) + neededHtml(t.needed) +
           '<p class="small muted">Source: ' + esc(t.src) + '</p>' +
           '<div class="row">' + (q ? '<button class="btn primary" data-drill="' + t.id + '">Drill this topic</button>' : '') +
           (t.drill ? '<button class="btn' + (q ? '' : ' primary') + '" data-tab="' + t.drill + '">' + esc(DRILL_NAMES[t.drill]) + '</button>' : '') +
@@ -261,9 +278,10 @@
   }
   function extraHtml() {
     return '<div class="panel"><p class="eyebrow">Extra credit</p><p>' + esc(EXTRA.rules) + '</p>' +
-      '<p class="small muted">Only the questions as remembered. No answers are filled in: look them up and write your own.</p>' +
+      '<p class="small muted">Only the questions as remembered. The trivia answers are not filled in: look them up and write your own.</p>' +
       '<ol class="fn-extra">' + EXTRA.items.map(function (x) {
         return '<li><strong>' + esc(x.topic) + '.</strong> ' + esc(x.prompt) +
+          (x.answer ? '<details class="fn-reveal"><summary>Show the answer</summary><p>' + esc(x.answer) + '</p><p class="small muted">' + esc(x.source) + '</p></details>' : '') +
           (x.note ? '<br><span class="small muted">' + esc(x.note) + '</span>' : '') + '</li>';
       }).join('') + '</ol></div>';
   }
