@@ -71,7 +71,7 @@
     wpw: ['avb-1', 'nsr', 'pac']
   };
 
-  // ---------- Real strips (MIT-BIH) ----------
+  // ---------- Real strips (MIT-BIH, plus PTB-XL, VFDB and CUDB in real-strips-2.js) ----------
   var REAL = window.REAL_STRIPS || { hz: 180, strips: [] };
   var REAL_BY = {};
   REAL.strips.forEach(function (x, i) { (REAL_BY[x.id] = REAL_BY[x.id] || []).push(i); });
@@ -86,8 +86,20 @@
   function realHtml(n, answered) {
     var x = REAL.strips[n];
     var marks = answered ? x.beats.filter(function (b) { return BEAT_LABEL[b[1]]; }).map(function (b) { return [b[0], BEAT_LABEL[b[1]][0]]; }) : null;
-    return ECG.render(ECG.fromReal(x, REAL.hz), null, { cap: ['Real ECG · MIT-BIH ' + x.rec + ' at ' + x.at, '6 s'], marks: marks });
+    return ECG.render(ECG.fromReal(x, REAL.hz), null, { cap: ['Real ECG · ' + realWhere(x), '6 s'], marks: marks });
   }
+  // Where a real strip came from, for its caption and credit line.
+  var REAL_SRC = {
+    mitdb: ['MIT-BIH', 'MIT-BIH Arrhythmia Database (Moody &amp; Mark), PhysioNet, ODC-By 1.0'],
+    ptbxl: ['PTB-XL', 'PTB-XL ECG dataset (Wagner et al.), PhysioNet, CC BY 4.0'],
+    vfdb: ['MIT-BIH VFDB', 'MIT-BIH Malignant Ventricular Ectopy Database (Greenwald), PhysioNet, ODC-By 1.0'],
+    cudb: ['CU VTDB', 'CU Ventricular Tachyarrhythmia Database (Nolle et al.), PhysioNet, ODC-By 1.0']
+  };
+  function realWhere(x) {
+    var src = REAL_SRC[x.src || 'mitdb'];
+    return src[0] + ' ' + (x.src === 'ptbxl' ? '#' : '') + x.rec + (x.at ? ' at ' + x.at : '') + (x.src && x.src !== 'ptbxl' ? ' · monitor lead' : '');
+  }
+  function realCredit(x) { return '<p class="real-note">Real strip: ' + REAL_SRC[x.src || 'mitdb'][1] + '.</p>'; }
   function realLegend(n) {
     var seen = {};
     REAL.strips[n].beats.forEach(function (b) { if (BEAT_LABEL[b[1]]) seen[BEAT_LABEL[b[1]][0]] = BEAT_LABEL[b[1]][1]; });
@@ -115,6 +127,7 @@
     stripMode: 'mc',
     stripLen: 20,
     stripSrc: 'mix',
+    twSrc: 'mix',
     cardDecks: { strips: true, rules: true, care: false, conditions: false, treatments: false, basics: false, pump: false, conduct: false, waves: false, twelve: false, mi: false, bbb: false },
     cardDir: 'forward',
     quizLen: 20,
@@ -315,7 +328,7 @@
     var noReal = S.stripSel.filter(function (id) { return !REAL_BY[id]; });
     var realCount = n - noReal.length;
     stripsEl.innerHTML =
-      '<div><h2 class="title">Rhythm strips</h2><p class="lede">Name the rhythm on a 6-second lead II strip. Drawn strips are made fresh every time; real strips are recorded patients from the MIT-BIH Arrhythmia Database.</p></div>' +
+      '<div><h2 class="title">Rhythm strips</h2><p class="lede">Name the rhythm on a 6-second lead II strip. Drawn strips are made fresh every time; real strips are recorded patients from PhysioNet databases (MIT-BIH, PTB-XL and two cardiac arrest databases).</p></div>' +
       '<div class="panel">' +
       '<div class="field-row"><div class="row spread"><p class="eyebrow">Rhythms (' + n + ' of ' + STRIP_IDS.length + ')</p>' +
       '<div class="row"><button class="btn link" data-act="all">All</button><button class="btn link" data-act="none">None</button>' +
@@ -398,7 +411,7 @@
       if (S.stripMode === 'type') html += '<div><button class="btn link" data-act="override">' + (st.ok ? 'Actually, count it wrong' : 'I was right, count it') + '</button></div>';
       html += '</div><div class="row"><button class="btn primary big" data-act="next">' + (X.i + 1 < X.list.length ? 'Next strip' : 'See results') + '</button>' +
         '<button class="btn" data-act="another">Another ' + esc(r.name) + '</button></div>' +
-        (item.real != null ? '<p class="real-note">Real strip: MIT-BIH Arrhythmia Database (Moody &amp; Mark), PhysioNet, ODC-By 1.0.</p>' : '');
+        (item.real != null ? realCredit(REAL.strips[item.real]) : '');
     }
     html += '</div><p class="kbd-hint">Keys: A–D to answer · Enter for next</p>';
     stripsEl.innerHTML = html;
@@ -512,11 +525,42 @@
     (pat.leads || []).forEach(function (L) { hl[L] = 'face'; });
     return hl;
   }
-  // t: { pid, seed, axis, extra }. show: tint the pattern's leads.
+  // t: { pid, seed, axis, extra, real }. show: tint the pattern's leads. real: index of a recorded 12-lead.
   function twHtml(t, show) {
     var pat = TWP_BY[t.pid];
     var hl = show ? (t.pid === 'axis' ? { I: 'face', II: 'face', aVF: 'face' } : twHl(pat)) : {};
+    if (t.real != null) return realTwHtml(t.real, hl, show);
     return TWG.render(TWG.generate(t.pid, t.seed, { axis: t.axis, stage: t.stage }), { extra: t.extra, hl: hl });
+  }
+
+  // ---------- Real 12-leads (PTB-XL) ----------
+  var REAL12 = window.REAL_12LEADS || { hz: 250, ecgs: [] };
+  var R12_BY = {};
+  REAL12.ecgs.forEach(function (x, i) { (R12_BY[x.pid] = R12_BY[x.pid] || []).push(i); });
+  // A real 12-lead for this finding, or null to draw one: always with Real, half the time with Mix.
+  function realTw(pid) {
+    var pool = R12_BY[pid];
+    if (!pool || S.twSrc === 'gen' || (S.twSrc === 'mix' && Math.random() < 0.5)) return null;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function realTwHtml(n, hl, show) {
+    var x = REAL12.ecgs[n], who = [x.age ? x.age + ' y' : '', x.sex === 'F' ? 'female' : 'male'].filter(Boolean).join(' ');
+    return TWG.render(TWG.fromReal(x, REAL12.hz), { hl: hl, cap: 'Real 12-lead · PTB-XL #' + x.ecg + (show ? ' · ' + who : '') }) +
+      (show ? realTwNote(x) : '');
+  }
+  function realTwNote(x) {
+    return '<p class="real-note">' + (x.note ? esc(x.note) + ' ' : '') + 'Real 12-lead: PTB-XL ECG dataset (Wagner et al.), PhysioNet, CC BY 4.0. ' +
+      'Real tracings have noise and wander, and not every lead looks like the textbook.</p>';
+  }
+  function twSrcSeg() {
+    return '<div class="seg" role="group">' + [['gen', 'Drawn'], ['real', 'Real'], ['mix', 'Mix']].map(function (o) {
+      return '<button data-act="twsrc" data-val="' + o[0] + '" aria-pressed="' + (S.twSrc === o[0]) + '">' + o[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  function twSrcNote() {
+    var names = TW.patterns.filter(function (p) { return R12_BY[p.id]; }).map(function (p) { return p.name; });
+    return '<p class="muted small">' + REAL12.ecgs.length + ' real 12-leads from PTB-XL cover ' + names.length + ' findings: ' + esc(names.join(', ')) +
+      '. The others are always drawn.</p>';
   }
   // A random STEMI territory, stage or class question for the MI quiz and cards.
   var MI_STAGE_PIDS = ['anterior', 'inferior', 'anterolateral', 'lateral'];
@@ -617,6 +661,8 @@
       }).join('') + '</div></div>' +
       '<div class="field-row"><p class="eyebrow">Card front (rules, conditions, treatments)</p>' +
       seg('cardDir', S.cardDir, [['forward', 'Name → info'], ['reverse', 'Info → name'], ['mixed', 'Mixed']]) + '</div>' +
+      '<div class="field-row"><p class="eyebrow">12-lead tracings (12-lead and bundle branch block decks)</p>' +
+      seg('twSrc', S.twSrc, [['gen', 'Drawn'], ['real', 'Real'], ['mix', 'Mix']]) + twSrcNote() + '</div>' +
       '<div><button class="btn primary big" data-act="start"' + (n ? '' : ' disabled') + '>Start ' + n + ' cards</button></div></div>';
   }
 
@@ -658,9 +704,9 @@
     }
     if (card.kind === 'tw') {
       var pat = TWP_BY[card.pid];
-      if (!card.seed) card.seed = newSeed();
+      if (!card.seed) { card.seed = newSeed(); card.real = realTw(card.pid); }
       return band(flipped ? pat.name : '', 'Name the finding', !flipped) + '<div class="card-body">' +
-        twHtml({ pid: card.pid, seed: card.seed, extra: pat.extra }, flipped) +
+        twHtml({ pid: card.pid, seed: card.seed, extra: card.real == null && pat.extra, real: card.real }, flipped) +
         (flipped ? '<hr class="divider">' + twFindHtml(pat) : '<p class="hint">Tap to flip</p>') + '</div>';
     }
     if (card.kind === 'rules') {
@@ -852,7 +898,7 @@
       if (r < 0.4) {
         var pid = pick(BBB.pids);
         mc = mcFrom(TWP_BY[pid].name, shuffle(BBB.pids.filter(function (x) { return x !== pid; }).map(function (x) { return TWP_BY[x].name; })));
-        return { id: 'bbb-' + pid, stat: 'bbb', tw: { pid: pid, seed: newSeed() }, prompt: 'Which conduction block is this?', options: mc.options, answer: mc.answer, explain: 'tw' };
+        return { id: 'bbb-' + pid, stat: 'bbb', tw: { pid: pid, seed: newSeed(), real: realTw(pid) }, prompt: 'Which conduction block is this?', options: mc.options, answer: mc.answer, explain: 'tw' };
       }
       if (r < 0.6) {
         var tn = pick(BBB.turn);
@@ -881,7 +927,8 @@
       if (r < 0.65) {
         var cl = pick(MI.classes), pid = pick(cl.pids), p = TWP_BY[pid];
         mc = mcFrom(cl.name, shuffle(MI.classes.filter(function (x) { return x.id !== cl.id; }).map(function (x) { return x.name; })));
-        return { id: 'mi-class-' + cl.id, stat: 'mi', tw: { pid: pid, seed: newSeed(), extra: p.extra }, cls: cl.id,
+        var rcl = realTw(pid);
+        return { id: 'mi-class-' + cl.id, stat: 'mi', tw: { pid: pid, seed: newSeed(), extra: rcl == null && p.extra, real: rcl }, cls: cl.id,
           prompt: 'How would you classify this 12-lead?', options: mc.options, answer: mc.answer, explain: 'mi-class' };
       }
       return qaQ('mi');
@@ -889,8 +936,8 @@
     twelve: function () {
       var r = Math.random();
       if (r < 0.45) {
-        var p = pick(TW.patterns), mc = twMC(p.id);
-        return { id: 'tw-' + p.id, stat: 'twelve', tw: { pid: p.id, seed: newSeed(), extra: p.extra }, prompt: 'What does this 12-lead show?' + (p.extra ? ' <span class="muted small">(bottom row: V4R, V7–V9)</span>' : ''),
+        var p = pick(TW.patterns), mc = twMC(p.id), rtw = realTw(p.id), ext = rtw == null && p.extra;
+        return { id: 'tw-' + p.id, stat: 'twelve', tw: { pid: p.id, seed: newSeed(), extra: ext, real: rtw }, prompt: 'What does this 12-lead show?' + (ext ? ' <span class="muted small">(bottom row: V4R, V7–V9)</span>' : ''),
           options: mc.options, answer: mc.answer, explain: 'tw' };
       }
       if (r < 0.6) {
@@ -955,6 +1002,7 @@
       '<div class="field-row"><p class="eyebrow">Topics</p><div class="row">' + QTOPICS.map(function (k) {
         return '<label class="check"><input type="checkbox" data-qtopic="' + k[0] + '"' + (S.quizTopics[k[0]] ? ' checked' : '') + '> ' + esc(k[1]) + '</label>';
       }).join('') + '</div></div>' +
+      '<div class="field-row"><p class="eyebrow">12-lead tracings</p>' + twSrcSeg() + twSrcNote() + '</div>' +
       (error ? '<p class="error">' + esc(error) + '</p>' : '') +
       '<div><button class="btn primary big" data-act="start">Start quiz</button></div></div>';
   }
@@ -1043,6 +1091,7 @@
     if (t.dataset.seg) { S[t.dataset.seg] = Number(t.dataset.val); save(); return quizSetup(); }
     if (t.dataset.opt && Q && !Q.state) return quizChoose(Number(t.dataset.opt));
     var act = t.dataset.act;
+    if (act === 'twsrc') { S.twSrc = t.dataset.val; save(); return quizSetup(); }
     if (act === 'start') return quizStart(buildQuiz());
     if (act === 'next') return quizNext();
     if (act === 'retry') return quizStart(shuffle(Q.missed.map(function (q) {
@@ -1684,7 +1733,7 @@
   }
 
   // ---------- 12-lead view ----------
-  var TV = { pid: 'normal', seed: newSeed(), axis: null, extra: false, wall: null, show: true, lead: null };
+  var TV = { pid: 'normal', seed: newSeed(), axis: null, extra: false, wall: null, show: true, lead: null, real: null };
   var STDN = ' <span class="std-mark" title="Standard ECG teaching; not spelled out on the slides">*</span>';
 
   function twViewerHl() {
@@ -1700,9 +1749,11 @@
   function twDraw() {
     var slot = $('#tw-slot');
     if (!slot) return;
-    var g = TWG.generate(TV.pid, TV.seed, { axis: TV.axis });
-    var extra = TV.extra || (TV.wall && /^(posterior|rv)$/.test(TV.wall));
-    slot.innerHTML = TWG.render(g, { extra: extra, hl: twViewerHl() });
+    var extra = TV.real == null && (TV.extra || (TV.wall && /^(posterior|rv)$/.test(TV.wall)));
+    if (TV.real != null) slot.innerHTML = realTwHtml(TV.real, twViewerHl(), true);
+    else slot.innerHTML = TWG.render(TWG.generate(TV.pid, TV.seed, { axis: TV.axis }), { extra: extra, hl: twViewerHl() });
+    var rb = $('#tw-real');
+    if (rb) { rb.hidden = !R12_BY[TV.pid]; rb.textContent = TV.real != null && R12_BY[TV.pid].length > 1 ? 'Another real one' : 'Real example'; }
     if (TV.lead) $all('.tw-cell[data-lead="' + TV.lead + '"]', slot).forEach(function (c) { c.classList.add('picked'); });
     var pat = TWP_BY[TV.pid], info = '';
     if (TV.wall) {
@@ -1728,15 +1779,15 @@
   }
   function twPageHtml() {
     return '<div class="panel"><p class="eyebrow">Read a 12-lead</p>' +
-      '<p class="pump-sum">Pick a finding to draw it. Every tracing is generated fresh, so press <strong>New example</strong> for another look. Tinted leads show where to look; blue leads show the mirror image (reciprocal changes).</p>' +
+      '<p class="pump-sum">Pick a finding to draw it. Every tracing is generated fresh, so press <strong>New example</strong> for another look. Findings marked <strong>real</strong> also have recorded 12-leads from patients: press <strong>Real example</strong>. Tinted leads show where to look; blue leads show the mirror image (reciprocal changes).</p>' +
       '<div class="row tw-controls"><select id="tw-pick" aria-label="Finding to draw">' +
       (TV.pid === 'axis' ? '<option value="">Axis example</option>' : '') +
       TW.groups.map(function (g) {
         return '<optgroup label="' + esc(g.name) + '">' + TW.patterns.filter(function (p) { return p.group === g.id; }).map(function (p) {
-          return '<option value="' + p.id + '">' + esc(p.name) + '</option>';
+          return '<option value="' + p.id + '">' + esc(p.name) + (R12_BY[p.id] ? ' · real' : '') + '</option>';
         }).join('') + '</optgroup>';
       }).join('') + '</select>' +
-      '<button class="btn" data-act="tw-new">New example</button></div>' +
+      '<button class="btn" data-act="tw-new">New example</button><button class="btn" data-act="tw-real" id="tw-real" hidden>Real example</button></div>' +
       '<div class="row"><label class="check"><input type="checkbox" id="tw-show"' + (TV.show ? ' checked' : '') + '> Tint where to look</label>' +
       '<label class="check"><input type="checkbox" id="tw-extra"' + (TV.extra ? ' checked' : '') + '> Add V4R and V7–V9</label></div>' +
       '<div id="tw-slot"></div><div class="pump-cap tw-cap" id="tw-info"></div></div>' +
@@ -1909,7 +1960,7 @@
     if (e.target.id === 'qtc-qt' || e.target.id === 'qtc-hr') return qtcCalc();
     if (e.target.id === 'bbb-pick' && e.target.value) { BV.pid = e.target.value; BV.seed = newSeed(); return bbbDraw(); }
     if (e.target.id === 'bbb-show') { BV.show = e.target.checked; return bbbDraw(); }
-    if (e.target.id === 'tw-pick' && e.target.value) { TV.pid = e.target.value; TV.axis = null; TV.wall = null; TV.lead = null; TV.seed = newSeed(); TV.extra = !!TWP_BY[TV.pid].extra; return learnRender(); }
+    if (e.target.id === 'tw-pick' && e.target.value) { TV.pid = e.target.value; TV.axis = null; TV.wall = null; TV.lead = null; TV.real = null; TV.seed = newSeed(); TV.extra = !!TWP_BY[TV.pid].extra; return learnRender(); }
     if (e.target.id === 'mi-pick' && e.target.value) { MV.pid = e.target.value; MV.seed = newSeed(); if (!miStaged()) MV.stage = 'acute'; return learnRender(); }
     if (e.target.id === 'mi-show') { MV.show = e.target.checked; return miDraw(); }
     if (e.target.id === 'tw-show') { TV.show = e.target.checked; TV.wall = null; return twDraw(); }
@@ -1922,8 +1973,14 @@
     var t = e.target.closest('[data-seg],[data-act],[data-pstep],[data-cstep],[data-stp],[data-phase],[data-goto-rhythm],[data-goto-topic],[data-tw-wall],[data-tw-axis],[data-mi-draw],[data-bbb-draw]');
     if (!t) return;
     if (t.dataset.twWall) { TV.wall = TV.wall === t.dataset.twWall ? null : t.dataset.twWall; twDraw(); $('#tw-slot').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
-    if (t.dataset.twAxis) { TV.pid = 'axis'; TV.axis = axisAngle(t.dataset.twAxis); TV.wall = null; TV.seed = newSeed(); learnRender(); $('#tw-slot').scrollIntoView({ block: 'nearest' }); return; }
-    if (t.dataset.act === 'tw-new') { TV.seed = newSeed(); if (TV.pid === 'axis') { var cur = TW.axis.filter(function (a) { return TV.axis >= a.range2[0] && TV.axis <= a.range2[1]; })[0]; TV.axis = axisAngle(cur ? cur.id : 'normal'); } return twDraw(); }
+    if (t.dataset.twAxis) { TV.real = null; TV.pid = 'axis'; TV.axis = axisAngle(t.dataset.twAxis); TV.wall = null; TV.seed = newSeed(); learnRender(); $('#tw-slot').scrollIntoView({ block: 'nearest' }); return; }
+    if (t.dataset.act === 'tw-real') {
+      var pool = R12_BY[TV.pid] || [];
+      if (pool.length) TV.real = pool[(pool.indexOf(TV.real) + 1) % pool.length];
+      TV.wall = null; TV.lead = null;
+      return twDraw();
+    }
+    if (t.dataset.act === 'tw-new') { TV.real = null; TV.seed = newSeed(); if (TV.pid === 'axis') { var cur = TW.axis.filter(function (a) { return TV.axis >= a.range2[0] && TV.axis <= a.range2[1]; })[0]; TV.axis = axisAngle(cur ? cur.id : 'normal'); } return twDraw(); }
     if (t.dataset.gotoTopic) {
       var tp = T_BY[t.dataset.gotoTopic];
       S.learn = tp.kind === 'treatment' ? 'treatments' : 'conditions'; learnQuery = ''; save(); learnRender();

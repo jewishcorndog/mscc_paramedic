@@ -308,7 +308,31 @@
     var wide = ROWS.concat(opts.extra ? [EXTRA] : []);
     var narrow = [['I', 'V1'], ['II', 'V2'], ['III', 'V3'], ['aVR', 'V4'], ['aVL', 'V5'], ['aVF', 'V6']].concat(opts.extra ? [['V4R', 'V8'], ['V7', 'V9']] : []);
     return '<div class="tw-wrap">' + sheet(g, wide, SECONDS, hl, 'tw-wide', aria) + sheet(g, narrow, 2 * COL_S, hl, 'tw-narrow', aria) +
-      '<div class="ecg-cap"><span>12-lead · drawn' + (opts.extra ? ' · with V4R, V7–V9' : '') + '</span><span>25 mm/s · 10 mm/mV</span></div></div>';
+      '<div class="ecg-cap"><span>' + (opts.cap || '12-lead · drawn') + (opts.extra ? ' · with V4R, V7–V9' : '') + '</span><span>25 mm/s · 10 mm/mV</span></div></div>';
+  }
+
+  // A recorded 12-lead from window.REAL_12LEADS in the same shape generate() returns. Each lead is
+  // text written by tools/extract_more_ecgs.py: one character per sample-to-sample change (-45 to 45
+  // hundredths of a mV), or '!' and two base-91 characters for a bigger jump.
+  var ALPHA = '';
+  for (var ch = 35; ch < 127; ch++) if (ch !== 92) ALPHA += String.fromCharCode(ch);
+  function decode(txt) {
+    var out = [], v = 0, i = 0;
+    while (i < txt.length) {
+      var c = txt.charAt(i);
+      if (c === '!') { v += ALPHA.indexOf(txt.charAt(i + 1)) * 91 + ALPHA.indexOf(txt.charAt(i + 2)) - 4000; i += 3; }
+      else { v += ALPHA.indexOf(c) - 45; i += 1; }
+      out.push(v / 100);
+    }
+    return out;
+  }
+  var realCache = {};
+  function fromReal(entry, hz) {
+    var key = entry.pid + ':' + entry.ecg;
+    if (realCache[key]) return realCache[key];
+    var leads = {};
+    STANDARD.forEach(function (L) { leads[L] = decode(entry.leads[L]); });
+    return (realCache[key] = { id: entry.pid, hz: hz, seconds: SECONDS, leads: leads, real: true });
   }
 
   // A few leads side by side, bigger, with no rhythm strip: the V1 and V6 "turn signal" view.
@@ -325,6 +349,8 @@
     extra: EXTRA,
     generate: generate,
     render: render,
-    closeup: closeup
+    closeup: closeup,
+    fromReal: fromReal,
+    decode: decode
   };
 })(typeof window !== 'undefined' ? window : globalThis);
