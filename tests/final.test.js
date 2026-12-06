@@ -40,7 +40,9 @@ t('topics without a source say what is needed instead of answering', () => {
   const cpap = T.find(x => x.id === 'cpap');
   assert.strictEqual(cpap.facts.length, 0);
   assert.ok(cpap.needed.length >= 1);
-  ['stroke', 'islets', 'twelve', 'arrest', 'mag'].forEach(id => assert.ok(T.find(x => x.id === id).needed.length, id));
+  assert.ok(!T.find(x => x.id === 'stroke').needed, 'stroke is filled from the Ch. 24 slides');
+  assert.ok(!T.find(x => x.id === 'pe').needed, 'PE is filled from the Ch. 23 slides');
+  ['islets', 'twelve', 'arrest', 'mag'].forEach(id => assert.ok(T.find(x => x.id === id).needed.length, id));
 });
 
 t('reused topics pull facts from the midterm', () => {

@@ -28,26 +28,34 @@ window.FINAL_TOPICS = [
   {
     id: 'stroke', name: 'Hemorrhagic vs ischemic stroke', short: 'Stroke',
     ask: 'Give 3 signs and symptoms of a hemorrhagic stroke that are different from an ischemic stroke.',
-    src: 'ACLS (AHA 2025 suspected stroke algorithm). The neuro chapter is not in the app.',
+    src: 'Ch. 24 Neurology slides 37–52 (stroke and intracranial hemorrhage), plus the ACLS stroke algorithm (AHA 2025, TN notes).',
     link: ['acls', 'algos', 'ACLS › Stroke algorithm', 'algo', 'stroke'],
     points: [
-      'What the app has: the AHA stroke algorithm. In the field you cannot tell ischemic from hemorrhagic for sure; the hospital decides with CT or MRI ("Hemorrhage on imaging?").',
-      'Ischemic: thrombolytic if a candidate; large vessel occlusion goes to endovascular thrombectomy. Hemorrhagic: intracranial hemorrhage protocol, no thrombolytic.',
-      'Field care for both: support ABCs, oxygen if needed, stroke screen, time last known normal, check glucose (hypoglycemia can look like a stroke).',
-      'Do not treat high blood pressure in the field unless medical control orders it. TN: contact Medical Control if systolic above 220 or diastolic above 140.',
-      'Thrombolytic screen red flags include recent head injury, stroke or bleeding, anticoagulants, and very high blood pressure (TN: systolic above 240 or diastolic above 110).',
-      'Related (Trauma, Ch. 38): a subarachnoid hemorrhage gives a sudden severe headache and meningeal irritation; a hypertensive crisis (Ch. 21) can cause a hypertensive intracranial hemorrhage.'
-    ],
-    needed: [
-      'The textbook list of signs and symptoms that set a hemorrhagic stroke apart from an ischemic one (the exam wanted 3). This is in the neuro chapter, which is not in the app or the project files.',
-      'The textbook\'s types of hemorrhagic stroke (intracerebral vs subarachnoid), if Pev expects them.'
+      'Stroke (CVA): sudden interruption in blood flow to part of the brain (slide 37).',
+      'Types (slide 39): ischemic = cerebral thrombosis or cerebral embolism; hemorrhagic = intracerebral hemorrhage or subarachnoid hemorrhage.',
+      'Hemorrhagic stroke (slide 44): fatal in 50–80% of cases; often happens during stress or exertion.',
+      'Hemorrhagic signs and symptoms (slide 44): sudden-onset "thunderclap" headache; sensitivity to light and visual changes; nausea and vomiting; progressive deterioration in mental status; neck stiffness; loss of consciousness or seizure; coma with increasing hypertension, bradycardia and diminished respiratory effort (Cushing reflex).',
+      'Ischemic signs and symptoms (slide 40): hemiparesis or hemiplegia and numbness on the side opposite the lesion, aphasia or agnosia, confusion or coma, convulsions, incontinence, diplopia or monocular blindness, facial numbness, dysarthria, headache, dizziness or vertigo, ataxia, abnormal gaze.',
+      'Good answers for "different from ischemic" (on the hemorrhagic slide, not the ischemic one): thunderclap headache, sensitivity to light, nausea and vomiting, neck stiffness, progressive decline in mental status, and the Cushing reflex (rising BP, falling heart rate, poor breathing).',
+      'Posterior ischemic strokes (slide 43) are subtler: visual disturbances, ataxia, trouble sitting unsupported, dysphagia, dysarthria, confusion, posterior headache, dizziness or leaning.',
+      'TIA (slide 45): minutes to hours of cerebral dysfunction, same signs as stroke; the most important warning of an impending stroke (about 20% stroke within hours to days).',
+      'Paramedic role (slides 46–51): identify the stroke fast, find the time last known normal, notify medical direction, transport rapidly. Stroke scales (CPSS, LAMS, RACE) help spot a large vessel occlusion. Fibrinolytics as soon as possible, within 4.5 hours of onset. Do not delay transport for an IV.',
+      'Only imaging at the hospital confirms ischemic vs hemorrhagic (AHA: "Hemorrhage on imaging?"). Check glucose: hypoglycemia can look like a stroke.',
+      'Do not treat high blood pressure in the field unless medical control orders it. TN: contact Medical Control if systolic above 220 or diastolic above 140.'
     ],
     facts: [
       { q: 'What tells ischemic from hemorrhagic stroke for certain?', a: 'CT or MRI at the hospital', wrong: ['The stroke scale score', 'The blood glucose', 'The blood pressure in the field'], why: 'The AHA algorithm branches on "Hemorrhage on imaging?".' },
       { q: 'Which stroke can get a thrombolytic?', a: 'Ischemic, if the patient is a candidate', wrong: ['Hemorrhagic', 'Both, always', 'Neither, ever'] },
       { q: 'First bedside check on every suspected stroke?', a: 'Blood glucose', wrong: ['Peak flow', 'Temperature only', 'Orthostatic vitals'], why: 'Hypoglycemia can look like a stroke.' },
       { q: 'Stroke patient, BP 178/96. Field treatment for the BP?', a: 'None unless medical control orders it', wrong: ['Nitroglycerin to under 120 systolic', 'Labetalol on your own judgment', 'A fluid bolus'], why: 'TN: contact Medical Control if systolic above 220 or diastolic above 140.' },
-      { q: 'The stroke clock starts at…', a: 'The time last known normal', wrong: ['The 911 call', 'When you arrive', 'When symptoms were found'] }
+      { q: 'The stroke clock starts at…', a: 'The time last known normal', wrong: ['The 911 call', 'When you arrive', 'When symptoms were found'] },
+      { q: 'Sudden "thunderclap" headache and a stiff neck point to…', a: 'Hemorrhagic stroke', wrong: ['Ischemic stroke from an embolus', 'TIA', 'Bell palsy'] },
+      { q: 'Rising BP, falling heart rate and poor breathing in a hemorrhagic stroke is…', a: 'Cushing reflex', wrong: ['Beck triad', 'Virchow triad', 'Kussmaul breathing'] },
+      { q: 'Which is on the hemorrhagic stroke slide but not the ischemic one?', a: 'Sensitivity to light and neck stiffness', wrong: ['Hemiparesis on the opposite side', 'Aphasia', 'Facial numbness'] },
+      { q: 'The two types of hemorrhagic stroke (slide 39)?', a: 'Intracerebral and subarachnoid hemorrhage', wrong: ['Thrombotic and embolic', 'Epidural and subdural hematoma', 'Lacunar and posterior'] },
+      { q: 'The two types of ischemic stroke (slide 39)?', a: 'Cerebral thrombosis and cerebral embolism', wrong: ['Intracerebral and subarachnoid hemorrhage', 'TIA and Bell palsy', 'Epidural and subdural'] },
+      { q: 'Hemorrhagic strokes often happen…', a: 'During stress or exertion', wrong: ['During sleep only', 'Only in children', 'After a meal'] },
+      { q: 'Fibrinolytics for ischemic stroke should be given within…', a: '4.5 hours of onset', wrong: ['24 hours of onset', '30 minutes of onset', '12 hours of onset'] }
     ]
   },
   {
@@ -109,23 +117,23 @@ window.FINAL_TOPICS = [
   {
     id: 'pe', name: 'Pulmonary embolism', short: 'PE',
     ask: 'List 5 signs and symptoms of a PE.',
-    src: 'OB (Ch. 45 slides: pulmonary embolism), Patho (Ch. 11), ACLS H\'s and T\'s, Cardiology (DVT). The respiratory chapter is not in the app.',
+    src: 'Ch. 23 Respiratory slides 49–52 (pulmonary embolism), plus OB (Ch. 45), Patho (Ch. 11), ACLS H\'s and T\'s and Cardiology (DVT).',
     link: ['ob', 'learn', 'OB'],
     points: [
-      'Signs and symptoms the class slides list (Ch. 45): sudden dyspnea, chest pain, tachycardia, tachypnea, crackles, hemoptysis, sometimes hypotension.',
-      'Causes, Virchow\'s triad: venous stasis, hypercoagulability, vessel wall injury.',
-      'Where it comes from: a clot in a deep vein (DVT) travels through the right heart and lodges in the pulmonary arteries. DVT signs: pain, edema, warmth, redness or blue color, tenderness in the limb.',
-      'DVT risk factors (Ch. 21): paralysis or immobility, hip/pelvis/long bone fractures, trauma, cancer, major surgery, pregnancy, birth control or estrogen, age over 50, obesity.',
-      'Early PE: fast breathing blows off CO2, so respiratory alkalosis (Patho). PE is also a cause of sinus tachycardia (Ch. 21) and an obstructive shock.',
-      'In cardiac arrest it is "thrombosis, pulmonary" in the T\'s: recent surgery or immobility, leg swelling, sudden dyspnea before the arrest.',
-      'Field care (Ch. 45): oxygen, IV, monitor, rapid transport.'
-    ],
-    needed: [
-      'The respiratory chapter\'s own list of PE signs and symptoms, in case Pev grades from that list instead of the OB slides.'
+      'PE (slide 49): blockage of a pulmonary artery by a clot or other foreign material. Usually starts in the lower extremities or pelvis. Sudden death is the first sign in about a quarter of patients.',
+      'Virchow triad (slide 50): hypercoagulability, stasis, vessel injury.',
+      'Signs and symptoms (slide 51): dyspnea, cough; hemoptysis (rare); pain; anxiety; syncope; hypotension; diaphoresis; tachypnea; sinus tachycardia; fever; distended neck veins; chest splinting, pleuritic pain, pleural friction rub, crackles and localized wheezing.',
+      'Easy 5 to write: dyspnea, tachypnea, sinus tachycardia, pleuritic chest pain, hypotension (also anxiety, syncope, distended neck veins, cough, hemoptysis).',
+      'Management (slide 52): mainly supportive. High-concentration oxygen, cardiac monitor and pulse oximeter, IV line, transport in position of comfort.',
+      'Where it comes from: a DVT. DVT signs: pain, edema, warmth, redness or blue color, tenderness. Risk factors (Ch. 21): immobility, fractures, trauma, cancer, major surgery, pregnancy, birth control or estrogen, age over 50, obesity.',
+      'Early PE: fast breathing blows off CO2, so respiratory alkalosis (Patho). PE is an obstructive shock, and "thrombosis, pulmonary" in the ACLS T\'s.'
     ],
     facts: [
       { q: 'Classic presenting complaint of a PE?', a: 'Sudden dyspnea', wrong: ['Slow-onset productive cough over weeks', 'Painless vaginal bleeding', 'Bradycardia'] },
-      { q: 'Which is NOT on the class slide list of PE signs?', a: 'Bradycardia', wrong: ['Tachycardia', 'Hemoptysis', 'Tachypnea'] },
+      { q: 'Which is NOT on the class slide list of PE signs?', a: 'Bradycardia', wrong: ['Sinus tachycardia', 'Hemoptysis', 'Tachypnea'] },
+      { q: 'Which set is all on the Ch. 23 PE slide?', a: 'Dyspnea, tachypnea, sinus tachycardia, hypotension, distended neck veins', wrong: ['Bradycardia, hypertension, irregular breathing', 'Fever, rash, joint pain, polyuria', 'Thunderclap headache, neck stiffness, photophobia'] },
+      { q: 'Prehospital care of a PE (slide 52)?', a: 'Supportive: high-concentration oxygen, monitor, IV, position of comfort', wrong: ['Fibrinolytics in the field', 'Needle decompression', 'Nitroglycerin and furosemide'] },
+      { q: 'In about a quarter of PE patients, the first sign is…', a: 'Sudden death', wrong: ['Leg swelling', 'Fever', 'A rash'] },
       { q: 'Virchow\'s triad?', a: 'Venous stasis, hypercoagulability, vessel injury', wrong: ['Hypotension, JVD, muffled heart sounds', 'Bradycardia, hypertension, irregular breathing', 'Fever, rash, joint pain'] },
       { q: 'Early PE blood gas, from fast breathing?', a: 'Respiratory alkalosis', wrong: ['Respiratory acidosis', 'Metabolic alkalosis', 'Normal, always'] },
       { q: 'PE is which type of shock?', a: 'Obstructive', wrong: ['Distributive', 'Hypovolemic', 'Neurogenic'] },
@@ -137,13 +145,14 @@ window.FINAL_TOPICS = [
     ask: 'Your patient is on CPAP and the blood pressure drops. How do you fix the BP?',
     src: 'Not covered by the app or the slides in the project files beyond CPAP as a treatment for pulmonary edema (Ch. 21 slide 180).',
     points: [
-      'What the app has: CPAP or BPAP is part of the pulmonary edema treatment (Ch. 21 slide 180), alongside sitting up and nitroglycerin.',
+      'What the app has: CPAP or BPAP is part of the pulmonary edema treatment (Ch. 21 slide 180), alongside sitting up and nitroglycerin. Ch. 23 also lists NIPPV for emphysema and asthma.',
       'Nitroglycerin needs a blood pressure: TN gives it only if systolic is above 100 (SOP 103), so a BP drop on CPAP also changes your nitro plan.'
     ],
     needed: [
       'Why CPAP can drop the blood pressure, as the textbook or the TN CPAP procedure explains it.',
       'The steps to fix it that Pev wants (from the textbook airway or respiratory chapter, or the TN CPAP procedure).',
-      'The TN CPAP procedure\'s blood pressure limit for using CPAP.'
+      'The TN CPAP procedure\'s blood pressure limit for using CPAP.',
+      'Not in the Ch. 23 Respiratory slides either (they list NIPPV as a treatment for emphysema and asthma but say nothing about it lowering the BP). Try the airway chapter or the TN CPAP procedure.'
     ],
     facts: []
   },
@@ -166,15 +175,17 @@ window.FINAL_TOPICS = [
   {
     id: 'asthma', name: 'Asthma in impending respiratory failure', short: 'Asthma & acid-base',
     ask: 'An asthma patient in impending respiratory failure. What acid-base imbalance do you suspect, and how do you fix it?',
-    src: 'Midterm review (acid-base; COPD and asthma) and Patho (Ch. 11, pH).',
+    src: 'Ch. 23 Respiratory slides 11 and 26–31, Midterm review (acid-base; COPD and asthma) and Patho (Ch. 11, pH).',
     reuse: ['midterm', 'copd'],
     link: ['patho', 'learn', 'Pathophysiology › pH'],
     points: [
+      'Key signs of impending respiratory failure (Ch. 23 slide 11): decreasing SaO₂ despite oxygen, increasing ETCO₂, fatigue, decreasing consciousness, nasal flaring, seesaw ventilation, arrhythmias, cyanosis.',
+      'Asthma (slides 28–29): acute episodes put a heavy demand on the respiratory muscles, so accessory muscle use and respiratory fatigue. Prolonged expiration, wheezing, shark-fin capnography. Complications: pulmonary edema, lobar atelectasis, pneumonia, tension pneumothorax.',
       'Early asthma: the patient breathes fast and blows off CO₂, so respiratory alkalosis.',
       'Impending respiratory failure: the patient tires, ventilation falls, CO₂ builds up: respiratory acidosis (pH below 7.35, PaCO₂ above 45). A "normal" or rising PaCO₂/EtCO₂ in a working asthmatic means they are tiring.',
       'Danger signs: silent chest, cannot speak in full sentences, altered mental status, fatigue, tripod position. Capnography shows a "shark fin" waveform.',
       'Fix respiratory acidosis with ventilation, never bicarb: open the airway and assist ventilations (BVM), CPAP if tolerated, intubation if failing.',
-      'Treat the bronchospasm too: albuterol with ipratropium, steroids (methylprednisolone) per protocol, magnesium sulfate or epinephrine for severe asthma.',
+      'Asthma management (slide 30): oxygen, nebulized albuterol, corticosteroids, nebulized magnesium sulfate, NIPPV, IV fluids for rehydration, position of comfort, advanced airway if indicated. Status asthmaticus (slide 31): same but more urgent, high-concentration oxygen, IV fluids, anticipate intubation and aggressive ventilatory support.',
       'When bagging an asthmatic, give time to exhale: watch for stacked breaths (auto-PEEP, the S in DOPES). A ventilated asthmatic is also a set-up for tension pneumothorax (ACLS T\'s).',
       'ROME: Respiratory Opposite (pH and PaCO₂ move opposite ways).'
     ],
@@ -183,6 +194,8 @@ window.FINAL_TOPICS = [
       { q: 'How do you correct respiratory acidosis?', a: 'Improve ventilation (assist with a BVM, CPAP, intubate if failing)', wrong: ['Sodium bicarbonate', 'Have the patient breathe into a paper bag', 'Withhold oxygen'] },
       { q: 'Early in an asthma attack, the blood gas usually shows…', a: 'Respiratory alkalosis', wrong: ['Respiratory acidosis', 'Metabolic acidosis', 'Metabolic alkalosis'] },
       { q: 'A "silent chest" in an asthmatic means…', a: 'Too little air moving to wheeze: impending failure', wrong: ['The attack is over', 'The albuterol worked', 'A normal finding'] },
+      { q: 'Which is a key sign of impending respiratory failure (Ch. 23)?', a: 'Increasing ETCO₂', wrong: ['Falling ETCO₂ with a pink patient', 'Improving SpO₂ on room air', 'Speaking in full sentences'] },
+      { q: 'Nebulized drugs on the Ch. 23 asthma management slide?', a: 'Albuterol and magnesium sulfate', wrong: ['Adenosine and atropine', 'Furosemide and nitroglycerin', 'Naloxone and glucagon'] },
       { q: 'ABG: pH 7.26, PaCO₂ 62, HCO₃⁻ 25. Interpretation?', a: 'Uncompensated respiratory acidosis', wrong: ['Compensated metabolic acidosis', 'Respiratory alkalosis', 'Metabolic alkalosis'] }
     ]
   },
@@ -423,6 +436,6 @@ window.FINAL_EXTRA = {
     { topic: 'Peveto and the SEC', prompt: 'Which SEC school did Peveto graduate from, and which SEC school does he hate?' },
     { topic: 'Lord of the Rings', prompt: 'A Lord of the Rings question about the beacons being lit.' },
     { topic: 'S1Q3T3', prompt: 'Describe the S1Q3T3 phenomenon. What does it indicate?', clinical: true,
-      note: 'Clinical, but not in the app or the Ch. 21 slides. Look it up in the textbook (12-lead or pulmonary embolism section).' }
+      note: 'Clinical, but not in the app or the Ch. 21 or Ch. 23 slides (the PE slides do not mention it). Look it up in the textbook.' }
   ]
 };

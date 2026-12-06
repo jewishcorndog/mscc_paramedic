@@ -211,7 +211,7 @@ slides have no Tennessee content; TN notes come from the class pharmacology deck
 
 | Tab | What it does |
 | --- | --- |
-| **Review** | A sheet for each of the 14 remembered topics: what the exam asked, the points the app already has (with sources), a dashed **Needs your textbook** box where the app has no source (hemorrhagic vs ischemic stroke signs, CPAP and a falling BP, delta cells, "right lateral" vs "left lateral" leads, the page-13 box numbers, the mag drip run time), a drill button and a link to the deeper section. The extra-credit questions are listed as prompts only, with no answers. |
+| **Review** | A sheet for each of the 14 remembered topics: what the exam asked, the points the app already has (with sources), a dashed **Needs your textbook** box where the app has no source (CPAP and a falling BP, delta cells, "right lateral" vs "left lateral" leads, the page-13 box numbers, the mag drip run time, anything beyond the slides on high sodium or calcium and on CHF). Stroke, PE and asthma come from the Ch. 23 Respiratory and Ch. 24 Neurology slides, a drill button and a link to the deeper section. The extra-credit questions are listed as prompts only, with no answers. |
 | **Exam** | Mixed multiple choice over the topics you pick, with fresh mag drip problems and 12-lead and H's and T's questions drawn from the Cardiology and ACLS data; DOPE, asthma and electrolytes also pull the Midterm questions. |
 | **Mag drip** | 2 g magnesium in 100 mL on a 10 or 15 gtt/mL set: whole-bag and part-of-the-bag problems, typed answers, every step shown, and a rate table. |
 | **Arrest algorithm** | The cardiac arrest algorithm with all 14 boxes blank. Fill them in and check; the checker looks for key words. Box numbers follow the app's 2025 AHA chart. |
