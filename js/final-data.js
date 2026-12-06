@@ -466,7 +466,7 @@ window.FINAL_TOPICS = [
   },
   {
     id: 'cpss', name: 'Cincinnati stroke scale and modified MEND', short: 'Stroke scales', notes: true,
-    ask: 'Cincinnati stroke assessment and the modified MEND (from the review notes; MEND is not in the book).',
+    ask: 'Cincinnati stroke assessment and the modified MEND (from the review notes; MEND is not in the book, so it was looked up).',
     src: 'Ch. 24 Neurology slides 48–49 (Table 24-3 Cincinnati Prehospital Stroke Scale, Table 24-4 Los Angeles Motor Scale).',
     link: ['acls', 'algos', 'ACLS › Stroke algorithm', 'algo', 'stroke'],
     points: [
@@ -477,8 +477,14 @@ window.FINAL_TOPICS = [
       'LAMS (Table 24-4): facial droop absent 0 / present 1; arm drift absent 0 / drifts down 1 / falls rapidly 2; grip normal 0 / weak 1 / none 2.',
       'TN uses C-STAT (ACLS section): a score above 2 means a stroke center that can do thrombectomy.'
     ],
-    needed: [
-      'The modified MEND exam: its parts and how it is scored. It is not in the book or the slides, so it comes from your class notes or handout.'
+    web: [
+      'MEND = Miami Emergency Neurologic Deficit exam. It takes the 3 Cincinnati items and adds more from the NIH Stroke Scale. Used as a stroke screen and as a large vessel occlusion (LVO) scale.',
+      'Mental status: level of consciousness (AVPU); speech ("You can\'t teach an old dog new tricks"); orientation questions (age and month); commands (close and open the eyes).',
+      'Cranial nerves (each side): facial droop (show teeth or smile); visual fields (all 4 quadrants); horizontal gaze (track eye movement).',
+      'Limbs (each side): motor arm drift (eyes closed, arms out palms up, 10 seconds); motor leg drift (hold each leg up against gravity 5 seconds); sensory arm and leg (eyes closed, touch each); coordination arm (finger-to-nose) and leg (heel-to-shin).',
+      'Scoring in the AHA version: each item 0 = normal, 1 = abnormal (sides scored separately), total 0 to 22. A total of 4 or more is the suggested cutoff for suspected LVO stroke triage.',
+      'Memory aid: M-E-N-D sections are Mental status, then the face and Eyes (cranial nerves), then the limbs (Neuro motor, sensory, coordination). Check it against your class handout: "modified" versions vary by agency.',
+      'Source: American Heart Association MEND exam card (cpr.heart.org). Not in the book or the class slides.'
     ],
     facts: [
       { q: 'The three parts of the Cincinnati Prehospital Stroke Scale?', a: 'Facial droop, arm drift, speech', wrong: ['Grip strength, gait, pupils', 'Facial droop, grip strength, gaze', 'Level of consciousness, pupils, pulse'] },
@@ -486,6 +492,9 @@ window.FINAL_TOPICS = [
       { q: 'CPSS arm drift: how does the patient hold their arms?', a: 'Eyes closed, both arms out, palms up', wrong: ['Eyes open, arms at their sides', 'Palms down, one arm at a time', 'Arms crossed over the chest'] },
       { q: 'CPSS speech: the phrase on Table 24-3?', a: '"You can\'t teach an old dog new tricks."', wrong: ['"The sky is blue in Cincinnati."', '"No ifs, ands or buts."', '"Today is a sunny day."'] },
       { q: 'CPSS arm drift: both arms do not move at all. Normal or abnormal?', a: 'Normal (they move the same)', wrong: ['Abnormal', 'Abnormal only on the right', 'Cannot be scored'] },
+      { q: 'MEND adds which items to the Cincinnati three? (looked up)', a: 'Mental status questions and commands, visual fields, gaze, leg drift, sensation and coordination', wrong: ['Blood glucose and blood pressure', 'Pupil size only', 'Grip strength only'] },
+      { q: 'AHA MEND: total score that suggests a large vessel occlusion? (looked up)', a: '4 or more', wrong: ['1 or more', '10 or more', '22'] },
+      { q: 'MEND coordination tests? (looked up)', a: 'Finger-to-nose and heel-to-shin', wrong: ['Grip strength and arm drift', 'Pupils and gaze', 'Romberg and gait only'] },
       { q: 'Which scale scores grip strength?', a: 'Los Angeles Motor Scale (LAMS)', wrong: ['Cincinnati Prehospital Stroke Scale', 'Glasgow Coma Scale', 'Apgar'] }
     ]
   },
