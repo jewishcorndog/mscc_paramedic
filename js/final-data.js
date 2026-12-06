@@ -231,24 +231,30 @@ window.FINAL_TOPICS = [
   {
     id: 'islets', name: 'Alpha, beta and delta cells', short: 'Islet cells',
     ask: 'Alpha cells, beta cells, delta cells.',
-    src: 'A&P (pancreas and blood glucose; standard teaching marked * in the app). Delta cells are not in the app or the slides.',
+    src: 'Ch. 25 Endocrinology slides 10–14 (pancreas), plus A&P (pancreas and blood glucose).',
     link: ['ap', 'learn', 'A&P'],
     points: [
-      'The islets of Langerhans in the pancreas keep blood glucose in a narrow range.',
-      'Alpha cells make glucagon: the liver breaks glycogen into glucose, so blood glucose goes up.',
-      'Beta cells make insulin: glucose moves into most cells, so blood glucose goes down.',
-      'Without insulin, cells burn fat and make ketones (ketoacidosis).',
+      'The pancreas is the chief regulator of blood glucose (slide 10).',
+      'Islets of Langerhans (slide 11): several million islets scattered among the ducts and acini. Each islet has alpha, beta, delta, gamma and epsilon cells, and autonomic nerves supply them.',
+      'Beta cells → insulin, released when blood glucose rises (slide 12). Insulin increases glucose transport into cells, increases glucose metabolism, increases liver glycogen, and brings blood glucose down toward normal.',
+      'Alpha cells → glucagon, released when blood glucose falls (slide 13). Glucagon raises blood glucose: the liver releases its glycogen stores (glycogenolysis), and it stimulates gluconeogenesis (making glucose from fats and fatty acids).',
+      'Slide 14: soon after a meal, parasympathetic stimulation → more insulin, less glucagon. Several hours after a meal, sympathetic stimulation → less insulin, more glucagon.',
+      'Type 2 diabetes (slide 21): insulin resistance first, then many patients make less insulin from their beta cells. Some oral agents work only if beta cells still make insulin (slide 31).',
       'Memory aid: Alpha = glucAgon (raises sugar); Beta = insulin (brings it down).'
     ],
     needed: [
-      'Delta cells: what they secrete and what it does. Not in the app or the A&P slides (Ch. 10 only says the pancreas secretes insulin). Look it up in the textbook\'s endocrine section.'
+      'Delta cells: what they secrete and what it does. Ch. 25 slide 11 names delta cells as part of each islet, but none of the slides (or their notes) say what they make. Look it up in the textbook\'s endocrine chapter.'
     ],
     facts: [
       { q: 'Which islet cells make insulin?', a: 'Beta cells', wrong: ['Alpha cells', 'Delta cells', 'Acinar cells'] },
       { q: 'Which islet cells make glucagon?', a: 'Alpha cells', wrong: ['Beta cells', 'Delta cells', 'Kupffer cells'] },
       { q: 'Glucagon makes blood glucose…', a: 'Rise (the liver breaks down glycogen)', wrong: ['Fall', 'Stay the same', 'Leave the blood through the kidneys'] },
       { q: 'Insulin makes blood glucose…', a: 'Fall (glucose moves into cells)', wrong: ['Rise', 'Stay the same', 'Turn into ketones'] },
-      { q: 'With no insulin, cells burn fat and make…', a: 'Ketones', wrong: ['Glycogen', 'Lactic acid only', 'Bicarbonate'] }
+      { q: 'With no insulin, cells burn fat and make…', a: 'Ketones', wrong: ['Glycogen', 'Lactic acid only', 'Bicarbonate'] },
+      { q: 'Which cells does each islet contain (Ch. 25 slide 11)?', a: 'Alpha, beta, delta, gamma and epsilon cells', wrong: ['Alpha and beta cells only', 'Acinar and ductal cells only', 'Chief and parietal cells'] },
+      { q: 'Glucagon is released when blood glucose…', a: 'Falls', wrong: ['Rises', 'Is normal after a meal', 'Is above 400'] },
+      { q: 'Breaking down glycogen into glucose is called…', a: 'Glycogenolysis', wrong: ['Gluconeogenesis', 'Glycolysis only', 'Lipogenesis'] },
+      { q: 'Soon after a meal, the pancreas…', a: 'Secretes more insulin and less glucagon', wrong: ['Secretes more glucagon and less insulin', 'Stops secreting both', 'Secretes only somatostatin'] }
     ]
   },
   {
