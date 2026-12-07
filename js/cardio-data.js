@@ -223,6 +223,23 @@ window.CARDIO_RHYTHMS = [
     significance: ['Usually well tolerated', 'Heart disease and hypoxia of the heart muscle may lead to more serious dysrhythmias'],
     management: ['Generally requires no immediate treatment']
   },
+  {
+    id: 'junctional-tach', name: 'Junctional tachycardia', aliases: ['junctional tach', 'jt', 'nonparoxysmal junctional tachycardia'], group: 'junctional', std: true,
+    rules: {
+      rate: '101 to 180 beats/min (usually under 150)',
+      rhythm: 'Regular',
+      qrs: '< 0.12 second, unless ventricular conduction disturbance',
+      p: 'Inverted in lead II; before, during (hidden), or after the QRS',
+      pr: '< 0.12 second if the P wave comes before the QRS'
+    },
+    look: 'Like a junctional rhythm (inverted or missing P waves), but fast: over 100.',
+    causes: ['Digitalis toxicity (most common)', 'Inferior wall MI or ischemia', 'Excess catecholamines (stimulants, stress)', 'Myocarditis', 'After cardiac surgery', 'Hypokalemia, COPD'],
+    significance: ['Faster rates cut ventricular filling time and can drop cardiac output, as in other tachycardias',
+      'Increases myocardial oxygen demand; can worsen ischemia', 'Look for digitalis toxicity'],
+    management: ['Treat the cause: stop digoxin if toxicity is suspected, correct potassium, oxygen for ischemia',
+      'Stable, narrow regular tachycardia: vagal maneuvers and adenosine as for SVT (often little effect on a junctional focus)',
+      'Unstable: synchronized cardioversion (may not work if the cause is digitalis toxicity)', 'Contact medical direction']
+  },
   // ---------------- Ventricles ----------------
   {
     id: 'idioventricular', name: 'Idioventricular rhythm', aliases: ['ventricular escape rhythm', 'ventricular escape', 'ivr', 'idioventricular'], group: 'ventricular', std: true,
@@ -968,7 +985,7 @@ window.CARDIO_CONDUCTION = {
   steps: [
     { id: 'sa', name: 'SA node', where: 'Wall of the right atrium, medial to the opening of the superior vena cava', does: 'The chief pacemaker. It reaches threshold faster than any other pacemaker cells, so its rapid rate keeps the slower pacemakers from taking over.', rate: '60–100/min', ecg: 'Start of the P wave', wave: 'p0', problems: ['sinus-brady', 'sinus-tach', 'sinus-arrhythmia', 'sinus-arrest'] },
     { id: 'atria', name: 'Internodal pathways and atria', where: 'Three internodal pathways run through the right atrium to the AV node; Bachmann\'s bundle carries the impulse across to the left atrium', does: 'Spread the impulse through both atria so they depolarize and contract together.', rate: 'Atrial ectopic sites can fire, but the atria are not a normal backup pacemaker', ecg: 'P wave (atrial depolarization)', wave: 'p', problems: ['pac', 'wap', 'flutter', 'afib'], std: true },
-    { id: 'av', name: 'AV node', where: 'Floor of the right atrium, medial to the right AV (tricuspid) valve', does: 'Holds the impulse back briefly so the atria can finish emptying into the ventricles before they contract. With the bundle of His it forms the AV junction, normally the only electrical link between atria and ventricles.', rate: 'AV junction: 40–60/min', ecg: 'Flat PR segment after the P wave (part of the PR interval)', wave: 'pr', problems: ['avb-1', 'avb-2-1', 'svt', 'pjc', 'junctional-escape', 'accel-junctional', 'wpw'] },
+    { id: 'av', name: 'AV node', where: 'Floor of the right atrium, medial to the right AV (tricuspid) valve', does: 'Holds the impulse back briefly so the atria can finish emptying into the ventricles before they contract. With the bundle of His it forms the AV junction, normally the only electrical link between atria and ventricles.', rate: 'AV junction: 40–60/min', ecg: 'Flat PR segment after the P wave (part of the PR interval)', wave: 'pr', problems: ['avb-1', 'avb-2-1', 'svt', 'pjc', 'junctional-escape', 'accel-junctional', 'junctional-tach', 'wpw'] },
     { id: 'his', name: 'Bundle of His', where: 'Passes through a small opening in the heart\'s fibrous skeleton to the top of the interventricular septum', does: 'Carries the impulse from the AV node into the ventricles, then divides into the right and left bundle branches.', rate: 'AV junction: 40–60/min', ecg: 'End of the PR interval', wave: 'pr2', problems: ['avb-2-2', 'avb-3'] },
     { id: 'bb', name: 'Right and left bundle branches', where: 'Down each side of the interventricular septum. The left branch splits into anterior and posterior fascicles', does: 'Carry the impulse to the right and left ventricles at the same time, so both depolarize together.', rate: 'Ventricles: 20–40/min', ecg: 'Start of the QRS complex (septal depolarization)', wave: 'q', problems: ['avb-2-2', 'avb-3'], extra: 'Bundle branch block: a delay in one branch makes the QRS 0.12 s or wider.' },
     { id: 'purkinje', name: 'Purkinje fibers', where: 'A network spreading through the inner walls of both ventricles', does: 'Deliver the impulse to the ventricular muscle cells, which depolarize from the inside out and contract.', rate: 'Ventricles: 20–40/min', ecg: 'QRS complex (ventricular depolarization)', wave: 'qrs', problems: ['pvc', 'vt', 'vf', 'idioventricular'] },
@@ -1420,7 +1437,7 @@ window.CARDIO_WAVES = {
       abnormal: [
         { find: 'Absent, with a wavy baseline', means: 'Atrial fibrillation', ids: ['afib'] },
         { find: 'Sawtooth (F waves)', means: 'Atrial flutter', ids: ['flutter'] },
-        { find: 'Inverted in lead II, hidden in the QRS, or just after it', means: 'Junctional rhythm (the impulse goes back up into the atria)', ids: ['pjc', 'junctional-escape', 'accel-junctional'], std: true },
+        { find: 'Inverted in lead II, hidden in the QRS, or just after it', means: 'Junctional rhythm (the impulse goes back up into the atria)', ids: ['pjc', 'junctional-escape', 'accel-junctional', 'junctional-tach'], std: true },
         { find: 'Shape changes from beat to beat', means: 'Wandering pacemaker', ids: ['wap'] },
         { find: 'Early, and shaped differently from the sinus P waves', means: 'Premature atrial complex', ids: ['pac'] },
         { find: 'More P waves than QRS complexes', means: 'AV block: some atrial impulses are not reaching the ventricles', ids: ['avb-2-1', 'avb-2-2', 'avb-3'] },
@@ -1597,7 +1614,7 @@ window.CARDIO_WAVES = {
       { ids: ['sinus-tach'], clue: '100–150, normal P waves' },
       { ids: ['svt'], clue: '150–250, P waves hidden or hard to see' },
       { ids: ['flutter'], clue: 'Sawtooth F waves, often 150 with 2:1 conduction' },
-      { ids: ['junctional-escape', 'accel-junctional'], clue: 'Inverted, hidden or late P waves: 40–60 (escape) or 60–100 (accelerated)' },
+      { ids: ['junctional-escape', 'accel-junctional', 'junctional-tach'], clue: 'Inverted, hidden or late P waves: 40–60 (escape), 60–100 (accelerated) or over 100 (junctional tachycardia)' },
       { ids: ['avb-1'], clue: 'Normal, but the PR is over 0.20 s' }
     ] },
     { name: 'Narrow and irregular', items: [

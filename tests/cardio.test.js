@@ -57,7 +57,7 @@ t('every strip rhythm has data, and every generator runs', () => {
 
 t('strip rates land in the textbook ranges', () => {
   const ranges = { nsr: [60, 100], 'sinus-brady': [30, 60], 'sinus-tach': [100, 150], svt: [150, 250], vt: [140, 250], idioventricular: [15, 42],
-    'junctional-escape': [38, 61], 'accel-junctional': [60, 101], 'avb-1': [55, 92] };
+    'junctional-escape': [38, 61], 'accel-junctional': [60, 101], 'junctional-tach': [100, 150], 'avb-1': [55, 92] };
   Object.keys(ranges).forEach(id => {
     for (let seed = 1; seed < 25; seed++) {
       const s = ECG.generate(id, seed).samples;
@@ -393,6 +393,51 @@ t('measuring questions are answerable from the drawing', () => {
       assert(!/NaN|undefined/.test(WD.svg(m.params, { id: kind, from: 'pOn', to: 'qrsOn', name: 'x' })));
     });
   }
+});
+
+t('more real strips (PTB-XL, VFDB, CUDB) are complete, credited and renderable', () => {
+  const before = globalThis.REAL_STRIPS.strips.length;
+  require('../js/real-strips-2.js');
+  const RS = globalThis.REAL_STRIPS;
+  const more = RS.strips.slice(before);
+  assert(more.length >= 40, 'expected the second strip file to add strips');
+  const real = new Set();
+  more.forEach(x => {
+    assert(ids.includes(x.id), 'unknown rhythm ' + x.id);
+    assert(['ptbxl', 'vfdb', 'cudb'].includes(x.src), 'missing source on ' + x.id);
+    assert(x.rec, 'missing record on ' + x.id);
+    assert.strictEqual(x.mv.length, 6 * RS.hz, x.id + ' ' + x.rec + ' is not 6 s');
+    assert(x.mv.every(v => Number.isInteger(v) && Math.abs(v) < 500), x.id + ' ' + x.rec + ' out of range');
+    const html = ECG.render(ECG.fromReal(x, RS.hz), null, { cap: [x.src + ' ' + x.rec, '6 s'] });
+    assert(!/NaN/.test(html), 'NaN in rendered ' + x.id);
+    real.add(x.id);
+  });
+  ['vf', 'asystole', 'sinus-brady', 'sinus-arrhythmia', 'avb-1', 'avb-3'].forEach(id => assert(real.has(id), 'no real ' + id));
+});
+
+t('real 12-leads decode to 10 s of every lead and point at real findings', () => {
+  require('../js/real-12leads.js');
+  const RT = globalThis.REAL_12LEADS, TWG = globalThis.TWELVE;
+  const pids = new Set(globalThis.CARDIO_TWELVE.patterns.map(p => p.id));
+  assert(RT.ecgs.length >= 30);
+  const seen = new Set();
+  RT.ecgs.forEach(x => {
+    assert(pids.has(x.pid), 'unknown finding ' + x.pid);
+    assert(Number.isInteger(x.ecg));
+    const g = TWG.fromReal(x, RT.hz);
+    TWG.leads.forEach(L => {
+      assert.strictEqual(g.leads[L].length, 10 * RT.hz, x.ecg + ' ' + L + ' is not 10 s');
+      const max = Math.max.apply(null, g.leads[L].map(Math.abs));
+      assert(max < 6 && max > 0.05, x.ecg + ' ' + L + ' amplitude ' + max);
+    });
+    const html = TWG.render(g, { cap: 'Real 12-lead · PTB-XL #' + x.ecg, hl: { II: 'face' } });
+    assert(!/NaN|undefined/.test(html), 'bad render of ' + x.ecg);
+    assert(html.includes('PTB-XL #' + x.ecg));
+    seen.add(x.pid);
+  });
+  ['normal', 'inferior', 'anterior', 'rbbb', 'lbbb', 'wpw', 'old-inferior'].forEach(p => assert(seen.has(p), 'no real ' + p));
+  // The text encoding round-trips small and large jumps.
+  assert.deepStrictEqual(TWG.decode('PS!P(K').map(v => Math.round(v * 100)), [0, 3, 103, 98]);
 });
 
 console.log(n + ' cardiology test groups passed');
