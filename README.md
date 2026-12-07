@@ -8,7 +8,7 @@ subjects, switched at the top of the page:
   the written tests ask for: drug names, indications, contraindications, and adult and
   pediatric doses.
 - **Cardiology** (Rhythm Box), built from Chapter 21 of *Sanders' Paramedic Textbook*
-  (6th ed.): the lecture slides and the chapter outline. It covers ECG basics, 25
+  (6th ed.): the lecture slides and the chapter outline. It covers ECG basics, 26
   rhythms and dysrhythmias, the 12-lead ECG, cardiac conditions, and treatments and devices.
 - **A&P** (Body Box), built from Chapter 10 (*Review of Human Systems*) of *Sanders'
   Paramedic Textbook* (6th ed.), the lecture slides. It opens on how blood moves through the
@@ -133,7 +133,7 @@ writes `js/real-strips-2.js` (added to the MIT-BIH strips) and `js/real-12leads.
 
     python3 tools/extract_more_ecgs.py path/to/ptb-xl path/to/vfdb path/to/cudb
 
-Real strips now cover 21 of the 25 rhythms; wandering pacemaker, PJCs, torsades and Wenckebach
+Real strips now cover 21 of the 26 rhythms; wandering pacemaker, PJCs, junctional tachycardia, torsades and Wenckebach
 stay drawn. On the 12-lead page, findings with a recording are marked *real* and have a
 **Real example** button. The 12-lead, MI and bundle branch block questions and cards use real
 12-leads too, set by **12-lead tracings: Drawn / Real / Mix** on the Quiz and Cards setup.

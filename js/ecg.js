@@ -272,6 +272,7 @@
     pjc: function (rng) { return sinusWithEctopy(rng, U(rng, 66, 84), 'pjc'); },
     'junctional-escape': function (rng) { return junctional(rng, U(rng, 41, 58)); },
     'accel-junctional': function (rng) { return junctional(rng, U(rng, 64, 96)); },
+    'junctional-tach': function (rng) { return junctional(rng, U(rng, 108, 145)); },
     idioventricular: function (rng) {
       var rate = U(rng, 24, 38), rr = 60 / rate, ev = [], sign = rng() < 0.5 ? 1 : -1;
       regularTimes(rng, rate, 0.02).forEach(function (tq) { ev.push({ k: 'V', t: tq, rr: rr, sign: sign }); });

@@ -57,7 +57,7 @@ t('every strip rhythm has data, and every generator runs', () => {
 
 t('strip rates land in the textbook ranges', () => {
   const ranges = { nsr: [60, 100], 'sinus-brady': [30, 60], 'sinus-tach': [100, 150], svt: [150, 250], vt: [140, 250], idioventricular: [15, 42],
-    'junctional-escape': [38, 61], 'accel-junctional': [60, 101], 'avb-1': [55, 92] };
+    'junctional-escape': [38, 61], 'accel-junctional': [60, 101], 'junctional-tach': [100, 150], 'avb-1': [55, 92] };
   Object.keys(ranges).forEach(id => {
     for (let seed = 1; seed < 25; seed++) {
       const s = ECG.generate(id, seed).samples;
